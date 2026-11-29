@@ -313,15 +313,20 @@ export class RegisterComponent {
   private normalizePhone(raw: string): string {
     let digits = raw.replace(/\D/g, '');
 
-    if (digits.startsWith('84') && (digits.length === 11 || digits.length === 12)) {
+    // Ô nhập hiển thị +84 riêng bên ngoài, vì vậy người dùng có thể nhập
+    // 0xxxxxxxxx, 9 chữ số, hoặc cả 84/+84/0084. Bỏ mã quốc gia và số 0
+    // đầu để API luôn nhận dạng nội địa chuẩn 10 chữ số.
+    if (digits.startsWith('0084')) {
+      digits = digits.slice(4);
+    } else if (digits.startsWith('84') && (digits.length === 11 || digits.length === 12)) {
       digits = digits.slice(2);
-    } else if (digits.startsWith('0') && digits.length === 10) {
-      digits = digits.slice(1);
-    } else if (digits.length === 9) {
-      return `0${digits}`;
     }
 
-    return /^0\d{9}$/.test(digits) ? digits : '';
+    if (digits.startsWith('0') && digits.length === 10) {
+      digits = digits.slice(1);
+    }
+
+    return /^[35789]\d{8}$/.test(digits) ? `0${digits}` : '';
   }
 
   private formatPhone(raw: string): string {
