@@ -679,7 +679,9 @@
   font-weight: 700;
   letter-spacing: 0.2px;
   box-shadow: 0 8px 20px #0a6cff45;
-  transition: background 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
 }
 .kv-support:hover {
   background: var(--kv-brand-strong);

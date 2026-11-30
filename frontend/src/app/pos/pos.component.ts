@@ -1518,10 +1518,7 @@ export class PosComponent implements OnInit, OnDestroy {
         next: (session) => {
           if (session.status === 'Paid') {
             this.stopTransferQrTimers();
-            this.showPaymentSuccess(
-              session.transferredAmount ?? session.amount,
-              session.reference,
-            );
+            this.showPaymentSuccess(session.transferredAmount ?? session.amount, session.reference);
           }
           this.transferQr.set(session);
         },

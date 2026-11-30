@@ -121,7 +121,8 @@ export const routes: Routes = [
       },
       {
         path: 'cashbook',
-        loadComponent: () => import('./cashbook/cashbook.component').then((c) => c.CashbookComponent),
+        loadComponent: () =>
+          import('./cashbook/cashbook.component').then((c) => c.CashbookComponent),
         title: 'Sổ quỹ - Tryum',
       },
       {

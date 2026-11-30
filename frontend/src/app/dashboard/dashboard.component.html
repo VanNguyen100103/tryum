@@ -5,15 +5,17 @@
       <h1>Kết quả bán hàng hôm nay</h1>
       <p class="kv-page-sub">{{ user()?.tenantName }} <span>·</span> {{ today }}</p>
     </div>
-    <a class="kv-sell-btn" routerLink="/app/pos">
-      <i class="pi pi-shopping-cart"></i> Bán hàng
-    </a>
+    <a class="kv-sell-btn" routerLink="/app/pos"> <i class="pi pi-shopping-cart"></i> Bán hàng </a>
   </header>
 
   <!-- ── Kết quả bán hàng hôm nay ────────────────────────────────────────── -->
   <section class="kv-stats" aria-label="Kết quả bán hàng hôm nay">
     @for (s of summary; track s.label) {
-      <article class="kv-stat" [class.kv-stat--up]="s.tone === 'up'" [class.kv-stat--down]="s.tone === 'down'">
+      <article
+        class="kv-stat"
+        [class.kv-stat--up]="s.tone === 'up'"
+        [class.kv-stat--down]="s.tone === 'down'"
+      >
         <div class="kv-stat__label">{{ s.label }}</div>
         <div class="kv-stat__value">{{ s.value }}</div>
         <div class="kv-stat__meta">{{ s.meta }}</div>
@@ -47,7 +49,9 @@
                 </button>
               }
             </div>
-            <button class="kv-select" type="button">Tháng này <i class="pi pi-angle-down"></i></button>
+            <button class="kv-select" type="button">
+              Tháng này <i class="pi pi-angle-down"></i>
+            </button>
             <div class="kv-branch">
               <button class="kv-select kv-select--branch" type="button" (click)="toggleBranch()">
                 <i class="pi pi-building"></i>{{ branch() }} <i class="pi pi-angle-down"></i>
@@ -72,7 +76,7 @@
         <div class="kv-chart__body">
           <div class="kv-chart__y">
             <span>{{ maxBar() | number: '1.0-0' }} tr</span>
-            <span>{{ (maxBar() * 0.5) | number: '1.0-0' }} tr</span>
+            <span>{{ maxBar() * 0.5 | number: '1.0-0' }} tr</span>
             <span>0</span>
           </div>
           <div class="kv-bars">
@@ -90,7 +94,9 @@
         </div>
         <div class="kv-chart__legend">
           <span><i class="pi pi-check-circle"></i> {{ chartTitle() }}</span>
-          <span class="kv-chart__note">Doanh thu thuần tính theo {{ chartTitle().toLowerCase() }}</span>
+          <span class="kv-chart__note"
+            >Doanh thu thuần tính theo {{ chartTitle().toLowerCase() }}</span
+          >
         </div>
       </section>
 
@@ -118,7 +124,9 @@
                   Theo doanh thu
                 </button>
               </div>
-              <button class="kv-select" type="button">Tháng này <i class="pi pi-angle-down"></i></button>
+              <button class="kv-select" type="button">
+                Tháng này <i class="pi pi-angle-down"></i>
+              </button>
             </div>
           </header>
           <ol class="kv-rank__list">
@@ -139,7 +147,9 @@
           <header class="kv-rank__head">
             <h2>Top 10 khách mua nhiều nhất</h2>
             <div class="kv-rank__filters">
-              <button class="kv-select" type="button">Tháng này <i class="pi pi-angle-down"></i></button>
+              <button class="kv-select" type="button">
+                Tháng này <i class="pi pi-angle-down"></i>
+              </button>
             </div>
           </header>
           <ol class="kv-rank__list">

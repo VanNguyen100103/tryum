@@ -19,7 +19,9 @@
     </div>
     <div class="summary-card">
       <span class="summary-label">Tổng chi</span>
-      <strong class="summary-value summary-value--expense">{{ expense() | number: '1.0-0' }}</strong>
+      <strong class="summary-value summary-value--expense">{{
+        expense() | number: '1.0-0'
+      }}</strong>
       <span class="summary-unit">đồng</span>
     </div>
     <div class="summary-card">
@@ -42,11 +44,7 @@
         />
       </label>
       <div class="type-tabs">
-        <button
-          type="button"
-          [class.active]="filterType() === ''"
-          (click)="onFilterType('')"
-        >
+        <button type="button" [class.active]="filterType() === ''" (click)="onFilterType('')">
           Tất cả
         </button>
         <button
@@ -211,7 +209,11 @@
 
         <label class="field">
           <span>Phương thức</span>
-          <select name="cashbookMethod" [ngModel]="form.method" (ngModelChange)="form.method = $event">
+          <select
+            name="cashbookMethod"
+            [ngModel]="form.method"
+            (ngModelChange)="form.method = $event"
+          >
             <option value="Cash">Tiền mặt</option>
             <option value="Transfer">Chuyển khoản</option>
             <option value="Card">Thẻ</option>
