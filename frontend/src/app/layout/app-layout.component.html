@@ -1,4 +1,4 @@
-<div class="app-shell">
+<div class="app-shell" [class.theme-indigo]="theme() === 'indigo'" [class.theme-teal]="theme() === 'teal'" [class.legacy-interface]="legacyInterface()">
   <header class="app-header">
     <div class="utility-bar">
       <a class="brand" routerLink="/app/dashboard" aria-label="Tryum – Tổng quan">
@@ -7,6 +7,50 @@
       </a>
 
       <div class="utility-bar__right">
+        <a class="utility-action utility-action--delivery" routerLink="/app/pos" [queryParams]="{ channel: 'Delivery' }" (click)="closeMenu()">
+          <i class="pi pi-truck"></i><span class="utility-action__label">Giao hàng</span>
+        </a>
+        <div class="utility-control" [class.is-open]="openMenu() === 'theme'">
+          <button class="utility-action" type="button" (click)="toggleMenu('theme')" [attr.aria-expanded]="openMenu() === 'theme'">
+            <i class="pi pi-palette"></i><span class="utility-action__label">Chủ đề</span>
+          </button>
+          @if (openMenu() === 'theme') {
+            <div class="utility-dropdown utility-dropdown--theme" aria-label="Chọn chủ đề">
+              <strong>Chủ đề</strong>
+              <button type="button" [class.is-selected]="theme() === 'blue'" (click)="setTheme('blue')"><span class="theme-swatch theme-swatch--blue"></span>Xanh Tryum</button>
+              <button type="button" [class.is-selected]="theme() === 'indigo'" (click)="setTheme('indigo')"><span class="theme-swatch theme-swatch--indigo"></span>Xanh đậm</button>
+              <button type="button" [class.is-selected]="theme() === 'teal'" (click)="setTheme('teal')"><span class="theme-swatch theme-swatch--teal"></span>Xanh ngọc</button>
+            </div>
+          }
+        </div>
+        <div class="utility-control" [class.is-open]="openMenu() === 'support'">
+          <button class="utility-action" type="button" (click)="toggleMenu('support')" [attr.aria-expanded]="openMenu() === 'support'">
+            <i class="pi pi-comments"></i><span class="utility-action__label">Hỗ trợ</span>
+          </button>
+          @if (openMenu() === 'support') {
+            <div class="utility-dropdown utility-dropdown--support" aria-label="Hỗ trợ">
+              <strong>Hỗ trợ Tryum</strong>
+              <a routerLink="/docs" (click)="closeMenu()"><i class="pi pi-book"></i> Hướng dẫn sử dụng</a>
+              <a href="tel:190065224"><i class="pi pi-phone"></i> Gọi 1900 6522</a>
+              <span>Trợ lý Tryum luôn sẵn sàng ở góc màn hình.</span>
+            </div>
+          }
+        </div>
+        <button class="utility-action utility-action--legacy" type="button" (click)="toggleLegacyInterface()" [attr.aria-pressed]="legacyInterface()">
+          <i class="pi pi-desktop"></i><span class="utility-action__label">{{ legacyInterface() ? 'Giao diện mới' : 'Giao diện cũ' }}</span>
+        </button>
+        <div class="utility-control" [class.is-open]="openMenu() === 'language'">
+          <button class="utility-action" type="button" (click)="toggleMenu('language')" [attr.aria-expanded]="openMenu() === 'language'">
+            <span class="language-flag" aria-hidden="true">🇻🇳</span><span class="utility-action__label">Tiếng Việt</span><i class="pi pi-angle-down utility-chevron"></i>
+          </button>
+          @if (openMenu() === 'language') {
+            <div class="utility-dropdown utility-dropdown--language" aria-label="Ngôn ngữ">
+              <strong>Ngôn ngữ</strong>
+              <button type="button" class="is-selected"><span>🇻🇳</span> Tiếng Việt <i class="pi pi-check"></i></button>
+              <span class="language-note">Hiện ứng dụng hỗ trợ Tiếng Việt.</span>
+            </div>
+          }
+        </div>
         <span class="shop-context"
           ><i class="pi pi-map-marker"></i>{{ shopName() || 'Cửa hàng' }}</span
         >
@@ -145,3 +189,4 @@
 
   <app-assistant-chat />
 </div>
+

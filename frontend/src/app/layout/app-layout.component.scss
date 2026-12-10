@@ -326,6 +326,144 @@
   padding: 20px 24px 32px;
 }
 
+/* Header utilities inspired by the KiotViet desktop utility bar. */
+.app-shell {
+  --utility-accent: #0a6cff;
+  --utility-accent-hover: #0858d6;
+}
+.utility-control {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.utility-action {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #26364e;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.utility-action > i:first-child {
+  color: var(--utility-accent);
+  font-size: 15px;
+}
+.utility-action:hover,
+.utility-control.is-open > .utility-action {
+  background: #edf4ff;
+  color: var(--utility-accent-hover);
+}
+.utility-chevron {
+  color: #738198;
+  font-size: 10px;
+}
+.language-flag {
+  font-size: 14px;
+  line-height: 1;
+}
+.utility-dropdown {
+  position: absolute;
+  z-index: 46;
+  top: calc(100% - 1px);
+  right: 0;
+  min-width: 218px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid #e1e6ee;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  box-shadow: 0 10px 24px #172c4826;
+}
+.utility-dropdown > strong {
+  padding: 5px 8px 7px;
+  color: #52627a;
+  font-size: 11px;
+  font-weight: 650;
+}
+.utility-dropdown > button,
+.utility-dropdown > a {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #26364e;
+  font: inherit;
+  font-size: 11px;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.utility-dropdown > button:hover,
+.utility-dropdown > a:hover,
+.utility-dropdown > button.is-selected {
+  background: #eef5ff;
+  color: var(--utility-accent-hover);
+}
+.utility-dropdown > button.is-selected > i:last-child {
+  margin-left: auto;
+}
+.utility-dropdown > span {
+  padding: 5px 8px;
+  color: #78869a;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.utility-dropdown--support { min-width: 245px; }
+.utility-dropdown--language { min-width: 210px; }
+.theme-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.theme-swatch--blue { background: #0a6cff; }
+.theme-swatch--indigo { background: #1745b5; }
+.theme-swatch--teal { background: #087e83; }
+.theme-indigo {
+  --utility-accent: #1745b5;
+  --utility-accent-hover: #103890;
+}
+.theme-indigo .primary-nav { background: #1745b5; }
+.theme-indigo .nav-link.is-active { background: #103890; }
+.theme-indigo .nav-link:hover,
+.theme-indigo .nav-group.is-open > .nav-link { background: #2456c7; }
+.theme-teal {
+  --utility-accent: #087e83;
+  --utility-accent-hover: #056267;
+}
+.theme-teal .primary-nav { background: #087e83; }
+.theme-teal .nav-link.is-active { background: #056267; }
+.theme-teal .nav-link:hover,
+.theme-teal .nav-group.is-open > .nav-link { background: #159397; }
+.legacy-interface .app-header { box-shadow: 0 1px 3px #172c4818; }
+.legacy-interface .utility-bar { background: #f4f4f4; }
+.legacy-interface .primary-nav { background: #0649bf; }
+.legacy-interface .nav-link,
+.legacy-interface .nav-link--button { border-radius: 2px; }
+.legacy-interface .nav-link.is-active { background: #073b9c; }
+.legacy-interface .app-content { background: #f4f5f6; }
+
+@media (max-width: 1100px) {
+  .utility-action__label { display: none; }
+  .utility-action { width: 30px; padding: 0; }
+  .utility-bar__right { gap: 6px; }
+}
+
 @media (max-width: 900px) {
   .utility-bar {
     padding: 0 16px;
@@ -364,10 +502,10 @@
     font-size: 17px;
   }
   .utility-bar__right {
-    gap: 7px;
+    gap: 3px;
   }
   .shop-context {
-    max-width: 105px;
+    display: none;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -375,9 +513,10 @@
   }
   .user-menu__copy,
   .utility-divider,
-  .utility-button:first-of-type {
+  .utility-button {
     display: none;
   }
+  .utility-action { width: 26px; min-height: 28px; }
   .primary-nav {
     min-height: 46px;
     padding: 0 7px;
@@ -419,3 +558,4 @@
     padding: 13px 12px 22px;
   }
 }
+

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 import { AssistantChatComponent } from '../shared/assistant-chat/assistant-chat.component';
@@ -9,7 +9,7 @@ import { AssistantChatComponent } from '../shared/assistant-chat/assistant-chat.
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',
 })
-export class AppLayoutComponent {
+export class AppLayoutComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
 
@@ -17,6 +17,18 @@ export class AppLayoutComponent {
   protected readonly initials = this.auth.initials;
   protected readonly shopName = computed(() => this.auth.user()?.tenantName ?? '');
   protected readonly openMenu = signal('');
+  protected readonly theme = signal<'blue' | 'indigo' | 'teal'>('blue');
+  protected readonly legacyInterface = signal(false);
+
+  ngOnInit(): void {
+    try {
+      const theme = localStorage.getItem('tryum-theme');
+      if (theme === 'indigo' || theme === 'teal') this.theme.set(theme);
+      this.legacyInterface.set(localStorage.getItem('tryum-legacy-interface') === 'true');
+    } catch {
+      // Preferences remain usable for this session if browser storage is unavailable.
+    }
+  }
 
   protected isActive(route: string): boolean {
     const url = this.router.url;
@@ -31,6 +43,19 @@ export class AppLayoutComponent {
     this.openMenu.set('');
   }
 
+  protected setTheme(theme: 'blue' | 'indigo' | 'teal'): void {
+    this.theme.set(theme);
+    try { localStorage.setItem('tryum-theme', theme); } catch { /* Keep the in-memory choice. */ }
+    this.closeMenu();
+  }
+
+  protected toggleLegacyInterface(): void {
+    const enabled = !this.legacyInterface();
+    this.legacyInterface.set(enabled);
+    try { localStorage.setItem('tryum-legacy-interface', String(enabled)); } catch { /* Keep the in-memory choice. */ }
+    this.closeMenu();
+  }
+
   protected logout(): void {
     this.auth.logout().subscribe({
       next: () => void this.router.navigate(['/auth/login']),
@@ -41,3 +66,4 @@ export class AppLayoutComponent {
     });
   }
 }
+
