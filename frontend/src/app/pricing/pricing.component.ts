@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 interface PriceList {
@@ -9,10 +9,11 @@ interface PriceList {
   sourceType: string; sourcePriceListId: string | null; adjustmentType: string; adjustmentValue: number;
   isPercentage: boolean; roundingUnit: number; autoUpdateFromSource: boolean; includeSourceProducts: boolean;
   allowMissingProducts: boolean; warnOnMissingProducts: boolean; branchIds: string[]; customerGroups: string[];
-  creatorIds: string[]; itemCount: number;
+  creatorIds: string[]; itemCount: number; isCommon?: boolean;
 }
 interface PriceRow { id: string; sku: string; name: string; categoryPath: string | null; costPrice: number | null;
-  salePrice: number | null; price: number | null; included: boolean; prices?: Record<string, number | null>; }
+  salePrice: number | null; price: number | null; included: boolean; stock?: number | null; prices?: Record<string, number | null>; }
+interface ProductPage { items: PriceRow[]; total: number; page: number; pageSize: number; }
 interface PriceListDraft {
   name: string; startsAt: string; endsAt: string; isActive: boolean; sourceType: string; sourcePriceListId: string;
   adjustmentType: string; adjustmentValue: number; isPercentage: boolean; roundingUnit: number;
@@ -26,6 +27,13 @@ const emptyDraft = (): PriceListDraft => ({
   isPercentage: true, roundingUnit: 1, autoUpdateFromSource: false, includeSourceProducts: false,
   allowMissingProducts: true, warnOnMissingProducts: true, branchIdsText: '', customerGroupsText: '', creatorIdsText: '',
 });
+const COMMON_PRICE_LIST: PriceList = {
+  id: '__common__', name: 'Bảng giá chung', startsAt: '', endsAt: null, isActive: true, status: 'Active',
+  sourceType: 'SalePrice', sourcePriceListId: null, adjustmentType: 'Add', adjustmentValue: 0,
+  isPercentage: false, roundingUnit: 1, autoUpdateFromSource: false, includeSourceProducts: false,
+  allowMissingProducts: true, warnOnMissingProducts: true, branchIds: [], customerGroups: [], creatorIds: [],
+  itemCount: 0, isCommon: true,
+};
 
 @Component({
   selector: 'app-pricing', standalone: true, imports: [FormsModule],
@@ -34,11 +42,18 @@ const emptyDraft = (): PriceListDraft => ({
 export class PricingComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/api/v1/price-lists`;
+  readonly pageSize = 15;
   readonly lists = signal<PriceList[]>([]);
-  readonly selectedIds = signal<string[]>([]);
+  readonly displayLists = computed(() => [{ ...COMMON_PRICE_LIST, itemCount: this.totalProducts() }, ...this.lists()]);
+  readonly selectedIds = signal<string[]>([COMMON_PRICE_LIST.id]);
   readonly rows = signal<PriceRow[]>([]);
+  readonly totalProducts = signal(0);
+  readonly page = signal(1);
   readonly search = signal('');
+  readonly skuFilter = signal('');
+  readonly nameFilter = signal('');
   readonly categoryFilter = signal('');
+  readonly stockFilter = signal('all');
   readonly compareOperator = signal('');
   readonly compareField = signal<'costPrice' | 'salePrice'>('costPrice');
   readonly loading = signal(false);
@@ -48,14 +63,22 @@ export class PricingComponent implements OnInit {
   readonly editingId = signal<string | null>(null);
   readonly activeTab = signal<'info' | 'scope'>('info');
   readonly draft = signal<PriceListDraft>(emptyDraft());
+  private searchTimer?: ReturnType<typeof setTimeout>;
   readonly filteredRows = computed(() => {
     const term = this.search().trim().toLocaleLowerCase('vi-VN');
     const category = this.categoryFilter().trim().toLocaleLowerCase('vi-VN');
+    const sku = this.skuFilter().trim().toLocaleLowerCase('vi-VN');
+    const name = this.nameFilter().trim().toLocaleLowerCase('vi-VN');
     const operator = this.compareOperator();
     const field = this.compareField();
+    const stock = this.stockFilter();
     return this.rows().filter(row => {
       if (term && !`${row.sku} ${row.name}`.toLocaleLowerCase('vi-VN').includes(term)) return false;
+      if (sku && !row.sku.toLocaleLowerCase('vi-VN').includes(sku)) return false;
+      if (name && !row.name.toLocaleLowerCase('vi-VN').includes(name)) return false;
       if (category && !row.categoryPath?.toLocaleLowerCase('vi-VN').includes(category)) return false;
+      if (stock === 'in-stock' && !(row.stock && row.stock > 0)) return false;
+      if (stock === 'out-of-stock' && (row.stock ?? 0) > 0) return false;
       if (!operator) return true;
       const baseline = row[field];
       const priceValues = this.selectedIds().map(id => row.prices?.[id]).filter((price): price is number => price != null);
@@ -63,15 +86,39 @@ export class PricingComponent implements OnInit {
       return priceValues.some(price => operator === '<' ? price < baseline : operator === '<=' ? price <= baseline : operator === '=' ? price === baseline : price > baseline);
     });
   });
-  readonly selectedLists = computed(() => this.selectedIds().map(id => this.lists().find(list => list.id === id)).filter((x): x is PriceList => !!x));
+  readonly selectedLists = computed(() => this.selectedIds().map(id => this.displayLists().find(list => list.id === id)).filter((x): x is PriceList => !!x));
+  readonly selectedCustomLists = computed(() => this.selectedLists().filter(list => !list.isCommon));
+  readonly pageTitle = computed(() => this.selectedCustomLists().length === 1
+    ? this.selectedCustomLists()[0].name
+    : this.selectedCustomLists().length > 1 ? `${this.selectedCustomLists().length} bảng giá` : 'Thiết lập giá');
 
   ngOnInit(): void { this.loadLists(); }
 
+  ngOnDestroy(): void { if (this.searchTimer) clearTimeout(this.searchTimer); }
+
   loadLists(): void {
     this.http.get<PriceList[]>(this.baseUrl).subscribe({
-      next: lists => { this.lists.set(lists); if (!this.selectedIds().length && lists.length) this.setSelected([lists[0].id]); },
-      error: error => this.error.set(this.messageOf(error, 'Không tải được bảng giá.')),
+      next: lists => {
+        this.lists.set(lists);
+        if (this.selectedIds().length === 1 && this.selectedIds()[0] === COMMON_PRICE_LIST.id && lists.length)
+          this.setSelected([COMMON_PRICE_LIST.id, lists[0].id]);
+        else if (!this.selectedIds().length) this.setSelected([COMMON_PRICE_LIST.id, ...(lists.length ? [lists[0].id] : [])]);
+        else this.setSelected(this.selectedIds());
+      },
+      error: error => { this.error.set(this.messageOf(error, 'Không tải được bảng giá.')); this.setSelected([COMMON_PRICE_LIST.id]); },
     });
+  }
+
+  setSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(1);
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => this.setSelected(this.selectedIds()), 250);
+  }
+
+  changePage(offset: number): void {
+    this.page.update(value => Math.max(1, value + offset));
+    this.setSelected(this.selectedIds());
   }
 
   toggleList(id: string, checked: boolean): void {
@@ -85,16 +132,39 @@ export class PricingComponent implements OnInit {
     this.rows.set([]);
     if (!ids.length) return;
     this.loading.set(true);
-    const calls = ids.map(id => this.http.get<PriceRow[]>(`${this.baseUrl}/${id}/items`));
-    forkJoin(calls).subscribe({
+    const calls = ids.filter(id => id !== COMMON_PRICE_LIST.id)
+      .map(id => this.http.get<PriceRow[]>(`${this.baseUrl}/${id}/items`, {
+        params: this.search().trim() ? { search: this.search().trim() } : {},
+      }));
+    const productCall = this.http.get<ProductPage>(`${environment.apiUrl}/api/v1/products`, {
+      params: {
+        page: this.page(), pageSize: this.pageSize,
+        ...(this.search().trim() ? { search: this.search().trim() } : {}),
+      },
+    });
+    forkJoin(calls.length ? calls : [of([] as PriceRow[])]).subscribe({
       next: results => {
+        const mergeResults = (baseRows: PriceRow[] = []) => {
         const merged = new Map<string, PriceRow>();
-        results.forEach((items, i) => items.forEach(item => {
+        baseRows.forEach(item => {
+          const row = { ...item, prices: { [COMMON_PRICE_LIST.id]: item.salePrice } };
+          merged.set(item.id, row);
+        });
+        const customIds = ids.filter(id => id !== COMMON_PRICE_LIST.id);
+        (calls.length ? results : []).forEach((items, i) => items.forEach(item => {
           const row = merged.get(item.id) ?? { ...item, prices: {} };
-          row.prices![ids[i]] = item.price;
+          row.prices![customIds[i]] = item.price;
           merged.set(item.id, row);
         }));
         this.rows.set([...merged.values()]); this.loading.set(false);
+        };
+        productCall.subscribe({
+          next: page => {
+            this.totalProducts.set(page.total);
+            mergeResults(page.items);
+          },
+          error: error => { this.loading.set(false); this.error.set(this.messageOf(error, 'Không tải được danh sách hàng hóa.')); },
+        });
       },
       error: error => { this.loading.set(false); this.error.set(this.messageOf(error, 'Không tải được chi tiết bảng giá.')); },
     });
@@ -134,7 +204,7 @@ export class PricingComponent implements OnInit {
   }
 
   addAllProducts(): void {
-    const id = this.selectedIds()[0]; if (!id) return;
+    const id = this.selectedCustomLists()[0]?.id; if (!id) return;
     if (!confirm('Thêm/cập nhật toàn bộ hàng hóa theo công thức bảng giá này?')) return;
     this.http.post<{ updated: number }>(`${this.baseUrl}/${id}/products/all`, {}).subscribe({
       next: result => { this.error.set(`Đã cập nhật ${result.updated} hàng hóa.`); this.loadLists(); this.setSelected(this.selectedIds()); },
@@ -143,7 +213,7 @@ export class PricingComponent implements OnInit {
   }
 
   exportCsv(): void {
-    const list = this.selectedLists()[0];
+    const list = this.selectedCustomLists()[0];
     if (!list) return;
     const lines = [['Sku', 'ProductName', 'Price'], ...this.filteredRows().map(row => [row.sku, row.name, String(row.prices?.[list.id] ?? '')])]
       .map(values => values.map(value => `"${String(value).replaceAll('"', '""')}"`).join(','));
@@ -155,7 +225,7 @@ export class PricingComponent implements OnInit {
 
   importCsv(event: Event): void {
     const input = event.target as HTMLInputElement;
-    const file = input.files?.[0]; const listId = this.selectedIds()[0];
+    const file = input.files?.[0]; const listId = this.selectedCustomLists()[0]?.id;
     if (!file || !listId) return;
     file.text().then(text => {
       const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(line => line.trim()).slice(1)

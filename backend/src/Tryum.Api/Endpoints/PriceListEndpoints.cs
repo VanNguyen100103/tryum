@@ -21,16 +21,28 @@ public static class PriceListEndpoints
             var now = DateTimeOffset.UtcNow;
             var entities = await db.PriceLists.AsNoTracking().Include(x => x.Items).OrderBy(x => x.Name).ToListAsync(ct);
             var lists = entities.Select(x => new
-                {
-                    x.Id, x.Name, x.StartsAt, x.EndsAt, x.IsActive, x.SourceType, x.SourcePriceListId,
-                    x.AdjustmentType, x.AdjustmentValue, x.IsPercentage, x.RoundingUnit,
-                    x.AutoUpdateFromSource, x.IncludeSourceProducts, x.AllowMissingProducts, x.WarnOnMissingProducts,
-                    BranchIds = JsonSerializer.Deserialize<Guid[]>(x.BranchIdsJson, JsonOptions) ?? [],
-                    CustomerGroups = JsonSerializer.Deserialize<string[]>(x.CustomerGroupsJson, JsonOptions) ?? [],
-                    CreatorIds = JsonSerializer.Deserialize<Guid[]>(x.CreatorIdsJson, JsonOptions) ?? [],
-                    ItemCount = x.Items.Count,
-                    Status = !x.IsActive ? "Inactive" : x.StartsAt > now ? "Scheduled" : x.EndsAt < now ? "Expired" : "Active",
-                }).ToList();
+            {
+                x.Id,
+                x.Name,
+                x.StartsAt,
+                x.EndsAt,
+                x.IsActive,
+                x.SourceType,
+                x.SourcePriceListId,
+                x.AdjustmentType,
+                x.AdjustmentValue,
+                x.IsPercentage,
+                x.RoundingUnit,
+                x.AutoUpdateFromSource,
+                x.IncludeSourceProducts,
+                x.AllowMissingProducts,
+                x.WarnOnMissingProducts,
+                BranchIds = JsonSerializer.Deserialize<Guid[]>(x.BranchIdsJson, JsonOptions) ?? [],
+                CustomerGroups = JsonSerializer.Deserialize<string[]>(x.CustomerGroupsJson, JsonOptions) ?? [],
+                CreatorIds = JsonSerializer.Deserialize<Guid[]>(x.CreatorIdsJson, JsonOptions) ?? [],
+                ItemCount = x.Items.Count,
+                Status = !x.IsActive ? "Inactive" : x.StartsAt > now ? "Scheduled" : x.EndsAt < now ? "Expired" : "Active",
+            }).ToList();
             return Results.Ok(lists);
         }).WithSummary("Danh sách bảng giá của cửa hàng hiện tại");
 
@@ -53,8 +65,12 @@ public static class PriceListEndpoints
                 var sourcePrices = await GetSourcePrices(db, request.SourceType, request.SourcePriceListId, products, ct);
                 foreach (var product in products)
                     if (sourcePrices.TryGetValue(product.Id, out var source))
-                        list.Items.Add(new PriceListItem { TenantId = product.TenantId, ProductId = product.Id,
-                            Price = Calculate(source, list) });
+                        list.Items.Add(new PriceListItem
+                        {
+                            TenantId = product.TenantId,
+                            ProductId = product.Id,
+                            Price = Calculate(source, list)
+                        });
             }
             await db.SaveChangesAsync(ct);
             return Results.Created($"/api/v1/price-lists/{list.Id}", new { list.Id, list.Name });
@@ -94,7 +110,12 @@ public static class PriceListEndpoints
             if (!await db.PriceLists.AnyAsync(x => x.Id == priceListId, ct)) return Results.NotFound();
             var rows = db.Products.AsNoTracking().Select(product => new
             {
-                product.Id, product.Sku, product.Name, product.CategoryPath, product.CostPrice, product.SalePrice,
+                product.Id,
+                product.Sku,
+                product.Name,
+                product.CategoryPath,
+                product.CostPrice,
+                product.SalePrice,
                 Price = db.PriceListItems.Where(item => item.PriceListId == priceListId && item.ProductId == product.Id)
                     .Select(item => (decimal?)item.Price).FirstOrDefault(),
                 Included = db.PriceListItems.Any(item => item.PriceListId == priceListId && item.ProductId == product.Id),
@@ -116,8 +137,12 @@ public static class PriceListEndpoints
             {
                 if (!sourcePrices.TryGetValue(product.Id, out var source)) continue;
                 if (existing.TryGetValue(product.Id, out var item)) item.Price = Calculate(source, list);
-                else list.Items.Add(new PriceListItem { TenantId = product.TenantId, ProductId = product.Id,
-                    Price = Calculate(source, list) });
+                else list.Items.Add(new PriceListItem
+                {
+                    TenantId = product.TenantId,
+                    ProductId = product.Id,
+                    Price = Calculate(source, list)
+                });
                 count++;
             }
             await db.SaveChangesAsync(ct);
