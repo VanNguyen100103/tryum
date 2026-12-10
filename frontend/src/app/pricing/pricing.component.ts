@@ -62,7 +62,7 @@ export class PricingComponent implements OnInit {
   readonly categoryFilter = signal('');
   readonly stockFilter = signal('all');
   readonly compareOperator = signal('');
-  readonly compareField = signal<'costPrice' | 'salePrice'>('costPrice');
+  readonly compareField = signal<'' | 'costPrice' | 'salePrice'>('');
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly error = signal('');
@@ -86,7 +86,7 @@ export class PricingComponent implements OnInit {
       if (category && !row.categoryPath?.toLocaleLowerCase('vi-VN').includes(category)) return false;
       if (stock === 'in-stock' && !(row.stock && row.stock > 0)) return false;
       if (stock === 'out-of-stock' && (row.stock ?? 0) > 0) return false;
-      if (!operator) return true;
+      if (!operator || !field) return true;
       const baseline = row[field];
       const priceValues = this.selectedIds().map(id => row.prices?.[id]).filter((price): price is number => price != null);
       if (baseline == null || !priceValues.length) return false;

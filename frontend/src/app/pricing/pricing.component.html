@@ -1,10 +1,10 @@
 <main class="pricing-page">
   <header class="page-heading">
     <h1>{{ pageTitle() }}</h1>
-    <button class="secondary heading-create" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
     <div class="page-tools">
       <label class="search"><i class="pi pi-search"></i><input [ngModel]="search()" (ngModelChange)="setSearch($event)" placeholder="Theo mã, tên hàng" /></label>
       <div class="toolbar-actions">
+        <button class="secondary price-list-create" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
         <button class="secondary add-products" type="button" [disabled]="!selectedCustomLists().length" (click)="addAllProducts()"><i class="pi pi-plus"></i> Thêm hàng hóa</button>
         <label class="secondary file-button" [class.disabled]="!selectedCustomLists().length"><i class="pi pi-file-import"></i> Import<input type="file" accept=".csv,text/csv" [disabled]="!selectedCustomLists().length" (change)="importCsv($event)" /></label>
         <button class="secondary" type="button" [disabled]="!selectedCustomLists().length" (click)="exportCsv()"><i class="pi pi-file-export"></i> Xuất file</button>
@@ -27,7 +27,7 @@
         <label><strong>Nhóm hàng</strong><input [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)" placeholder="Chọn nhóm hàng" /></label>
         <label><strong>Tồn kho</strong><select [ngModel]="stockFilter()" (ngModelChange)="stockFilter.set($event)"><option value="all">Tất cả</option><option value="in-stock">Còn hàng</option><option value="out-of-stock">Hết hàng</option></select></label>
         <label><strong>Giá bán</strong><select [ngModel]="compareOperator()" (ngModelChange)="compareOperator.set($event)"><option value="">Chọn điều kiện</option><option value="<">Nhỏ hơn</option><option value="<=">Nhỏ hơn hoặc bằng</option><option value="=">Bằng</option><option value=">">Lớn hơn</option></select></label>
-        <label><span>So sánh với</span><select [ngModel]="compareField()" (ngModelChange)="compareField.set($event)"><option value="costPrice">Giá vốn</option><option value="salePrice">Giá bán chung</option></select></label>
+        <label class="compare-price"><select aria-label="Chọn giá so sánh" [ngModel]="compareField()" (ngModelChange)="compareField.set($event)"><option value="">Chọn giá so sánh</option><option value="costPrice">Giá vốn</option><option value="salePrice">Bảng giá chung</option></select></label>
       </div>
     </aside>
 
