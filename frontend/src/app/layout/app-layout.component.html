@@ -66,7 +66,7 @@
         <div class="nav-group" [class.is-open]="openMenu() === 'goods'">
           <button
             class="nav-link nav-link--button"
-            [class.is-active]="isActive('/app/products') || isActive('/app/inventory')"
+            [class.is-active]="isActive('/app/products') || isActive('/app/inventory') || isActive('/app/pricing')"
             type="button"
             (click)="toggleMenu('goods')"
             [attr.aria-expanded]="openMenu() === 'goods'"
@@ -79,9 +79,7 @@
               <section class="nav-column">
                 <h3>Hàng hóa</h3>
                 <a routerLink="/app/products" (click)="closeMenu()">Danh sách hàng hóa</a>
-                <span class="nav-option nav-option--disabled"
-                  >Thiết lập giá <small>Chưa khả dụng</small></span
-                >
+                <a routerLink="/app/pricing" (click)="closeMenu()">Thiết lập giá</a>
               </section>
               <section class="nav-column">
                 <h3>Kho hàng</h3>

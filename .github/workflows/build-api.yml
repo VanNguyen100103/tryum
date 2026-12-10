@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "backend/**"
+      - "infra/docker/**"
       - "deploy/otel-collector.yaml"
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: backend/Dockerfile.auto
+          file: infra/docker/Dockerfile.api.auto
           platforms: linux/amd64
           push: true
           tags: ghcr.io/vannguyen100103/tryum-api:otel

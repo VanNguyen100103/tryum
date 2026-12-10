@@ -156,6 +156,19 @@ interface Ticket {
   discount: number;
   channel: PosMode;
   deliveryAddress: string;
+  priceListId: string | null;
+}
+
+interface PosPriceList {
+  id: string;
+  name: string;
+  allowMissingProducts: boolean;
+  warnOnMissingProducts: boolean;
+  endsAt: string | null;
+}
+
+interface PosPriceListPrices extends PosPriceList {
+  prices: { productId: string; price: number }[];
 }
 
 interface SplitPayment {
@@ -199,6 +212,7 @@ const newTicket = (index: number): Ticket => ({
   discount: 0,
   channel: 'Quick',
   deliveryAddress: '',
+  priceListId: null,
 });
 
 const PAYMENT_METHODS: { value: PaymentMethod; label: string }[] = [
@@ -236,6 +250,8 @@ export class PosComponent implements OnInit, OnDestroy {
 
   readonly methods = PAYMENT_METHODS;
   readonly pageSize = 40;
+  readonly availablePriceLists = signal<PosPriceList[]>([]);
+  readonly priceMaps = signal<Record<string, Record<string, number>>>({});
 
   // ── Hóa đơn đang mở (nhiều tab) ─────────────────────────────────────────
   readonly tickets = signal<Ticket[]>([newTicket(1)]);
@@ -451,6 +467,7 @@ export class PosComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadProducts();
+    this.loadAvailablePriceLists();
     this.sales.getStore().subscribe({ next: (store) => this.store.set(store) });
     this.clockTimer = setInterval(() => this.clock.set(new Date()), 30_000);
   }
@@ -509,6 +526,7 @@ export class PosComponent implements OnInit, OnDestroy {
   selectTicket(index: number): void {
     this.activeIndex.set(index);
     this.resetPaymentDraft();
+    this.loadAvailablePriceLists();
   }
 
   addTicket(): void {
@@ -516,6 +534,7 @@ export class PosComponent implements OnInit, OnDestroy {
     this.tickets.set(next);
     this.activeIndex.set(next.length - 1);
     this.resetPaymentDraft();
+    this.loadAvailablePriceLists();
     setTimeout(() => this.searchInput()?.nativeElement.focus());
   }
 
@@ -534,6 +553,53 @@ export class PosComponent implements OnInit, OnDestroy {
     this.tickets.set(
       this.tickets().map((ticket, i) => (i === index ? { ...ticket, ...patch } : ticket)),
     );
+  }
+
+  private patchTicketById(ticketId: string, patch: Partial<Ticket>): void {
+    this.tickets.set(this.tickets().map(ticket => ticket.id === ticketId ? { ...ticket, ...patch } : ticket));
+  }
+
+  loadAvailablePriceLists(customerId = this.activeTicket()?.customer?.id): void {
+    const ticket = this.activeTicket();
+    if (!ticket) return;
+    const ticketId = ticket.id;
+    const params: Record<string, string> = {};
+    if (customerId) params['customerId'] = customerId;
+    this.http.get<PosPriceList[]>(`${environment.apiUrl}/api/v1/pos/price-lists`, { params }).subscribe({
+      next: lists => {
+        const current = this.tickets().find(item => item.id === ticketId);
+        if (!current) return;
+        this.availablePriceLists.set(lists);
+        if (current.priceListId && !lists.some(list => list.id === current.priceListId)) this.selectPriceList('', ticketId);
+      },
+      error: () => this.availablePriceLists.set([]),
+    });
+  }
+
+  selectPriceList(priceListId: string, ticketId = this.activeTicket()?.id): void {
+    if (!ticketId) return;
+    const ticket = this.tickets().find(item => item.id === ticketId);
+    if (!ticket) return;
+    if (!priceListId) {
+      this.patchTicketById(ticketId, { priceListId: null, cart: ticket.cart.map(line => ({ ...line, unitPrice: line.product.salePrice ?? 0 })) });
+      return;
+    }
+    const params: Record<string, string> = {};
+    if (ticket.customer) params['customerId'] = ticket.customer.id;
+    this.http.get<PosPriceListPrices>(`${environment.apiUrl}/api/v1/pos/price-lists/${priceListId}/prices`, { params }).subscribe({
+      next: result => {
+        const priceMap = Object.fromEntries(result.prices.map(item => [item.productId, item.price]));
+        const missing = ticket.cart.filter(line => priceMap[line.product.id] == null);
+        if (!result.allowMissingProducts && missing.length) {
+          this.toast.add({ severity: 'warn', summary: 'Bảng giá không đủ mặt hàng', detail: 'Hãy xử lý các mặt hàng chưa có trong bảng trước khi chọn bảng giá này.' });
+          return;
+        }
+        this.priceMaps.update(current => ({ ...current, [priceListId]: priceMap }));
+        this.patchTicketById(ticketId, { priceListId, cart: ticket.cart.map(line => ({ ...line, unitPrice: priceMap[line.product.id] ?? line.product.salePrice ?? 0 })) });
+        if (missing.length && result.warnOnMissingProducts) this.toast.add({ severity: 'warn', summary: `${missing.length} mặt hàng dùng giá bán chung`, detail: 'Các mặt hàng này chưa có giá riêng trong bảng giá đã chọn.' });
+      },
+      error: error => this.toast.add({ severity: 'error', summary: 'Không áp dụng được bảng giá', detail: this.messageOf(error, 'Thử tải lại bảng giá.') }),
+    });
   }
 
   setChannel(channel: PosMode): void {
@@ -768,6 +834,16 @@ export class PosComponent implements OnInit, OnDestroy {
   // ── Giỏ hàng ────────────────────────────────────────────────────────────
 
   addProduct(product: ProductRow): void {
+    const ticket = this.activeTicket();
+    const selectedList = this.availablePriceLists().find(list => list.id === ticket?.priceListId);
+    const listPrice = ticket?.priceListId ? this.priceMaps()[ticket.priceListId]?.[product.id] : undefined;
+    if (selectedList && listPrice == null && !selectedList.allowMissingProducts) {
+      this.toast.add({ severity: 'warn', summary: 'Hàng hóa không có trong bảng giá', detail: 'Bảng giá hiện tại chỉ nhận mặt hàng đã được khai báo.' });
+      return;
+    }
+    if (selectedList && listPrice == null && selectedList.warnOnMissingProducts) {
+      this.toast.add({ severity: 'warn', summary: 'Mặt hàng chưa có giá riêng', detail: 'Sẽ dùng giá bán chung cho mặt hàng này.' });
+    }
     const existing = this.cart().find((line) => line.product.id === product.id);
     if (existing) {
       this.setQuantity(product.id, existing.quantity + 1);
@@ -775,7 +851,7 @@ export class PosComponent implements OnInit, OnDestroy {
       const line: CartLine = {
         product,
         quantity: 1,
-        unitPrice: product.salePrice ?? 0,
+        unitPrice: listPrice ?? product.salePrice ?? 0,
         discount: 0,
       };
       this.patchTicket({ cart: [...this.cart(), line] });
@@ -1132,12 +1208,14 @@ export class PosComponent implements OnInit, OnDestroy {
   }
 
   selectCustomer(customer: CustomerRow): void {
-    this.patchTicket({ customer, customerSearch: customer.name });
+    this.patchTicket({ customer, customerSearch: customer.name, priceListId: null,
+      cart: this.cart().map(line => ({ ...line, unitPrice: line.product.salePrice ?? 0 })) });
     this.customerPickerOpen.set(false);
     this.usePoints.set(false);
     this.creditOverpayment.set(false);
     this.receivedOverride.set(null);
     this.openCustomerDetail(customer);
+    this.loadAvailablePriceLists(customer.id);
   }
 
   openCustomerDetail(customer: CustomerRow, page = 1): void {
@@ -1177,9 +1255,11 @@ export class PosComponent implements OnInit, OnDestroy {
   }
 
   clearCustomer(): void {
-    this.patchTicket({ customer: null, customerSearch: '' });
+    this.patchTicket({ customer: null, customerSearch: '', priceListId: null,
+      cart: this.cart().map(line => ({ ...line, unitPrice: line.product.salePrice ?? 0 })) });
     this.usePoints.set(false);
     this.creditOverpayment.set(false);
+    this.loadAvailablePriceLists(undefined);
   }
 
   /** Bật/tắt dùng điểm tích lũy (1 điểm = 1.000đ). */
@@ -1634,6 +1714,7 @@ export class PosComponent implements OnInit, OnDestroy {
     this.sales
       .createOrder({
         customerId: ticket.customer?.id ?? null,
+        priceListId: ticket.priceListId,
         customerName: ticket.customer?.name ?? null,
         customerPhone: ticket.customer?.phone ?? null,
         note: ticket.note || null,

@@ -20,6 +20,7 @@ public sealed class Order : AuditableEntity, ITenantOwned
 
     public Guid? SoldByUserId { get; set; }
     public string? SoldByName { get; set; }
+    public Guid? PriceListId { get; set; }
 
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
     public SaleChannel Channel { get; set; } = SaleChannel.Regular;

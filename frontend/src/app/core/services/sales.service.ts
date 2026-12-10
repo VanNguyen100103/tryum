@@ -48,6 +48,7 @@ export interface SalesOrder {
   code: string;
   status: OrderStatus;
   channel: SaleChannel;
+  priceListId: string | null;
   customerId: string | null;
   customerName: string | null;
   customerPhone: string | null;
@@ -127,6 +128,7 @@ export interface CreateOrderRequest {
   payments: CreateOrderPayment[];
   pointsToRedeem?: number;
   creditOverpayment?: boolean;
+  priceListId?: string | null;
 }
 
 export interface VietQrResponse {

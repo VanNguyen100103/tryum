@@ -72,6 +72,11 @@ export const routes: Routes = [
           ),
         title: 'Hàng hóa - Tryum',
       },
+      {
+        path: 'pricing',
+        loadComponent: () => import('./pricing/pricing.component').then((c) => c.PricingComponent),
+        title: 'Thiết lập giá - Tryum',
+      },
 
       // Phase 4
       {

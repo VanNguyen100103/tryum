@@ -1,0 +1,73 @@
+<main class="pricing-page">
+  <header class="page-heading">
+    <div><p class="eyebrow">HÀNG HÓA</p><h1>Thiết lập giá</h1><p class="muted">Tạo giá bán theo chính sách, thời hạn và nhóm áp dụng.</p></div>
+    <button class="primary" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
+  </header>
+
+  @if (error()) { <div class="notice" role="status">{{ error() }} <button type="button" (click)="error.set('')" aria-label="Đóng">×</button></div> }
+
+  <section class="workspace">
+    <aside class="list-panel">
+      <div class="panel-title"><strong>Bảng giá</strong><button class="link" type="button" (click)="openCreate()">Tạo mới</button></div>
+      <p class="hint">Chọn tối đa 5 bảng để so sánh.</p>
+      <div class="list-options">
+        @for (list of lists(); track list.id) {
+          <label class="list-option" [class.chosen]="selectedIds().includes(list.id)">
+            <input type="checkbox" [checked]="selectedIds().includes(list.id)" (change)="toggleList(list.id, $any($event.target).checked)" />
+            <span class="list-option__name">{{ list.name }}<small>{{ list.itemCount }} mặt hàng · {{ list.status === 'Active' ? 'Đang áp dụng' : list.status === 'Scheduled' ? 'Chưa đến hạn' : list.status === 'Expired' ? 'Hết hạn' : 'Tạm ngưng' }}</small></span>
+            <button type="button" class="icon-button" (click)="$event.preventDefault(); openEdit(list)" aria-label="Sửa bảng giá"><i class="pi pi-pencil"></i></button>
+          </label>
+        } @empty { <div class="empty-list">Chưa có bảng giá.<br /><button class="link" type="button" (click)="openCreate()">Tạo bảng giá đầu tiên</button></div> }
+      </div>
+      <div class="side-filters">
+        <label><strong>Nhóm hàng</strong><input [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)" placeholder="Tìm nhóm hàng" /></label>
+        <label><strong>Giá bán</strong><select [ngModel]="compareOperator()" (ngModelChange)="compareOperator.set($event)"><option value="">Chọn điều kiện</option><option value="<">Nhỏ hơn</option><option value="<=">Nhỏ hơn hoặc bằng</option><option value="=">Bằng</option><option value=">">Lớn hơn</option></select></label>
+        <label><span>So sánh với</span><select [ngModel]="compareField()" (ngModelChange)="compareField.set($event)"><option value="costPrice">Giá vốn</option><option value="salePrice">Giá bán chung</option></select></label>
+      </div>
+      <div class="list-panel__footer"><span>{{ selectedIds().length }} / 5 đang xem</span>@if (selectedIds().length) { <button class="link" type="button" (click)="setSelected([])">Bỏ chọn</button> }</div>
+    </aside>
+
+    <section class="table-panel">
+      <div class="toolbar">
+        <label class="search"><i class="pi pi-search"></i><input [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Theo mã, tên hàng" /></label>
+        <div class="toolbar-actions"><button type="button" class="secondary" [disabled]="!selectedIds().length" (click)="addAllProducts()"><i class="pi pi-plus"></i> Thêm tất cả hàng hóa</button><label class="secondary file-button" [class.disabled]="!selectedIds().length"><i class="pi pi-file-import"></i> Import CSV<input type="file" accept=".csv,text/csv" [disabled]="!selectedIds().length" (change)="importCsv($event)" /></label><button type="button" class="secondary" [disabled]="!selectedIds().length" (click)="exportCsv()"><i class="pi pi-file-export"></i> Xuất CSV</button></div>
+      </div>
+      @if (selectedLists().length) {
+        <div class="table-scroll"><table>
+          <thead><tr><th>Mã hàng</th><th>Tên hàng</th><th>Giá vốn</th><th>Giá bán chung</th>@for (list of selectedLists(); track list.id) { <th class="price-col">{{ list.name }}<button class="mini-link" type="button" (click)="openEdit(list)" aria-label="Sửa">⋯</button></th> }</tr>
+          <tr class="filter-row"><td><input placeholder="Tìm mã hàng" /></td><td><input placeholder="Tìm tên hàng" /></td><td colspan="20"></td></tr></thead>
+          <tbody>
+            @for (row of filteredRows(); track row.id) {
+              <tr><td class="sku">{{ row.sku }}</td><td>{{ row.name }}<small class="category">{{ row.categoryPath || '' }}</small></td><td class="number">{{ format(row.costPrice) }}</td><td class="number">{{ format(row.salePrice) }}</td>
+                @for (list of selectedLists(); track list.id) { <td class="number"><input class="price-input" [value]="row.prices?.[list.id] ?? ''" (change)="updatePrice(row, list.id, $any($event.target).value)" placeholder="Thêm giá" aria-label="Giá {{ list.name }} cho {{ row.name }}" /></td> }
+              </tr>
+            } @empty { <tr><td class="empty-cell" [attr.colspan]="4 + selectedLists().length">{{ loading() ? 'Đang tải hàng hóa…' : 'Không tìm thấy hàng hóa phù hợp.' }}</td></tr> }
+          </tbody>
+        </table></div>
+        <footer class="table-footer">{{ filteredRows().length }} mặt hàng hiển thị <span>Giá hết hạn hoặc chưa áp dụng cần được kiểm tra trước khi bán.</span></footer>
+      } @else { <div class="empty-state"><span class="empty-icon"><i class="pi pi-tags"></i></span><h2>Chọn bảng giá để bắt đầu</h2><p>Chọn một hoặc nhiều bảng ở cột bên trái để xem và so sánh giá.</p></div> }
+    </section>
+  </section>
+</main>
+
+@if (dialogOpen()) {
+  <div class="modal-backdrop" (click)="dialogOpen.set(false)">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" (click)="$event.stopPropagation()">
+      <header class="dialog-header"><h2 id="dialog-title">{{ editingId() ? 'Sửa bảng giá' : 'Tạo bảng giá' }}</h2><button class="icon-button" type="button" (click)="dialogOpen.set(false)" aria-label="Đóng">×</button></header>
+      <nav class="tabs"><button type="button" [class.active]="activeTab() === 'info'" (click)="activeTab.set('info')">Thông tin</button><button type="button" [class.active]="activeTab() === 'scope'" (click)="activeTab.set('scope')">Phạm vi áp dụng</button></nav>
+      <div class="dialog-body">
+        @if (activeTab() === 'info') {
+          <label class="field"><span>Tên bảng giá <b>*</b></span><input [ngModel]="draft().name" (ngModelChange)="setDraft('name', $event)" placeholder="Ví dụ: Bảng giá sỉ" maxlength="160" /></label>
+          <section class="form-card"><h3>Hiệu lực</h3><div class="field-grid"><label class="field"><span>Từ ngày</span><input type="datetime-local" [ngModel]="draft().startsAt" (ngModelChange)="setDraft('startsAt', $event)" /></label><label class="field"><span>Đến ngày</span><input type="datetime-local" [ngModel]="draft().endsAt" (ngModelChange)="setDraft('endsAt', $event)" /></label></div><label class="check"><input type="checkbox" [ngModel]="draft().isActive" (ngModelChange)="setDraft('isActive', $event)" /> Áp dụng bảng giá</label></section>
+          <section class="form-card"><h3>Công thức giá</h3><p class="hint">Giá mới được tính từ giá bán chung, giá vốn hoặc bảng giá khác.</p><div class="formula-row"><span>Giá mới =</span><select [ngModel]="draft().sourceType" (ngModelChange)="setDraft('sourceType', $event)"><option value="SalePrice">Giá bán chung</option><option value="CostPrice">Giá vốn</option><option value="PriceList">Bảng giá khác</option></select>@if (draft().sourceType === 'PriceList') { <select [ngModel]="draft().sourcePriceListId" (ngModelChange)="setDraft('sourcePriceListId', $event)"><option value="">Chọn bảng giá</option>@for (list of lists(); track list.id) { @if (list.id !== editingId()) { <option [value]="list.id">{{ list.name }}</option> } }</select> }<select [ngModel]="draft().adjustmentType" (ngModelChange)="setDraft('adjustmentType', $event)"><option value="Add">+</option><option value="Subtract">−</option></select><input class="amount" type="number" min="0" [ngModel]="draft().adjustmentValue" (ngModelChange)="setDraft('adjustmentValue', $event)" /><select [ngModel]="draft().isPercentage ? 'percent' : 'vnd'" (ngModelChange)="setDraft('isPercentage', $event === 'percent')"><option value="percent">%</option><option value="vnd">VND</option></select></div><label class="check"><input type="checkbox" [ngModel]="draft().autoUpdateFromSource" (ngModelChange)="setDraft('autoUpdateFromSource', $event)" /> Tự động cập nhật khi giá nguồn thay đổi</label><label class="check"><input type="checkbox" [ngModel]="draft().includeSourceProducts" (ngModelChange)="setDraft('includeSourceProducts', $event)" /> Thêm hàng hóa từ nguồn khi tạo bảng giá</label><label class="field compact"><span>Tự động làm tròn đến</span><select [ngModel]="draft().roundingUnit" (ngModelChange)="setDraft('roundingUnit', $event)"><option [ngValue]="1">Đồng</option><option [ngValue]="10">Chục đồng</option><option [ngValue]="100">Trăm đồng</option><option [ngValue]="1000">Nghìn đồng</option><option [ngValue]="10000">Chục nghìn đồng</option></select></label></section>
+          <section class="form-card"><h3>Khi lên đơn với bảng giá này</h3><label class="check"><input type="checkbox" [ngModel]="draft().allowMissingProducts" (ngModelChange)="setDraft('allowMissingProducts', $event)" /> Cho phép thêm hàng hóa chưa có trong bảng</label><label class="check subcheck" [class.disabled]="!draft().allowMissingProducts"><input type="checkbox" [disabled]="!draft().allowMissingProducts" [ngModel]="draft().warnOnMissingProducts" (ngModelChange)="setDraft('warnOnMissingProducts', $event)" /> Cảnh báo khi thêm hàng chưa có giá</label></section>
+        } @else {
+          <section class="form-card"><h3>Chi nhánh</h3><label class="check"><input type="radio" name="branchScope" [checked]="!draft().branchIdsText" (click)="setDraft('branchIdsText', '')" /> Toàn hệ thống</label><label class="field"><span>Hoặc nhập mã chi nhánh, cách nhau bằng dấu phẩy</span><input [ngModel]="draft().branchIdsText" (ngModelChange)="setDraft('branchIdsText', $event)" placeholder="Để trống để áp dụng toàn hệ thống" /></label></section>
+          <section class="form-card"><h3>Nhóm khách hàng</h3><label class="field"><span>Tên nhóm, cách nhau bằng dấu phẩy</span><input [ngModel]="draft().customerGroupsText" (ngModelChange)="setDraft('customerGroupsText', $event)" placeholder="Để trống để áp dụng cho tất cả" /></label></section>
+          <section class="form-card"><h3>Người tạo giao dịch</h3><label class="field"><span>Mã người dùng, cách nhau bằng dấu phẩy</span><input [ngModel]="draft().creatorIdsText" (ngModelChange)="setDraft('creatorIdsText', $event)" placeholder="Để trống để áp dụng cho tất cả" /></label><p class="hint">Phạm vi chi nhánh và người tạo lưu theo mã nội bộ; màn chọn danh mục sẽ nối với module chi nhánh/nhân viên khi Tryum có các danh mục này.</p></section>
+        }
+      </div>
+      <footer class="dialog-footer">@if (editingId()) { <button class="danger-link" type="button" (click)="deleteList(lists().find(x => x.id === editingId())!); dialogOpen.set(false)">Xóa bảng giá</button> }<span></span><button class="secondary" type="button" (click)="dialogOpen.set(false)">Bỏ qua</button><button class="primary" type="button" [disabled]="saving()" (click)="saveList()">{{ saving() ? 'Đang lưu…' : 'Lưu' }}</button></footer>
+    </section>
+  </div>
+}

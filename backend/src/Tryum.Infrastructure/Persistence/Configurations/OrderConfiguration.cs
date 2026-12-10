@@ -18,6 +18,7 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(order => order.DeliveryAddress).HasMaxLength(500);
         builder.Property(order => order.Note).HasMaxLength(1000);
         builder.Property(order => order.CouponCode).HasMaxLength(60);
+        builder.Property(order => order.PriceListId);
 
         builder.Property(order => order.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
         builder.Property(order => order.Channel).HasConversion<string>().HasMaxLength(24).IsRequired();

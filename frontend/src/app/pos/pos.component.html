@@ -175,6 +175,7 @@
                         [name]="'price-' + line.product.id"
                         [ngModel]="line.unitPrice"
                         (ngModelChange)="setUnitPrice(line.product.id, $event)"
+                        [disabled]="!!activeTicket()?.priceListId"
                         aria-label="Đơn giá"
                       />
                     </td>
@@ -636,6 +637,14 @@
             <i class="pi pi-plus"></i>
           </button>
         </div>
+
+        <label class="price-list-select">
+          <span><i class="pi pi-tags"></i> Bảng giá áp dụng</span>
+          <select [ngModel]="activeTicket()?.priceListId ?? ''" (ngModelChange)="selectPriceList($event)">
+            <option value="">Bảng giá chung</option>
+            @for (list of availablePriceLists(); track list.id) { <option [value]="list.id">{{ list.name }}</option> }
+          </select>
+        </label>
 
         @if (
           customerPickerOpen() &&

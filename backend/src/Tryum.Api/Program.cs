@@ -314,6 +314,7 @@ try
     }));
     app.MapAuthEndpoints();
     app.MapProductEndpoints();
+    app.MapPriceListEndpoints();
     app.MapCustomerEndpoints();
     app.MapOrderEndpoints();
     app.MapCashbookEndpoints();

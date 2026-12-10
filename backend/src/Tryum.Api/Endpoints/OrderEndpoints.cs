@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using Tryum.Application.Common.Security;
 using Tryum.Domain.Common;
 using Tryum.Domain.Customers;
+using Tryum.Domain.Products;
 using Tryum.Domain.Sales;
 using Tryum.Domain.Users;
 using Tryum.Infrastructure.Common;
@@ -132,6 +133,32 @@ public static class OrderEndpoints
                     return Results.BadRequest(new { message = "Không tìm thấy khách hàng đã chọn." });
             }
 
+            PriceList? selectedPriceList = null;
+            var listPrices = new Dictionary<Guid, decimal>();
+            if (request.PriceListId is { } priceListId)
+            {
+                selectedPriceList = await db.PriceLists.FirstOrDefaultAsync(x => x.Id == priceListId, ct);
+                var now = DateTimeOffset.UtcNow;
+                if (selectedPriceList is null || !selectedPriceList.IsActive || selectedPriceList.StartsAt > now
+                    || selectedPriceList.EndsAt is { } endsAt && endsAt < now)
+                    return Results.BadRequest(new { message = "Bảng giá không còn hiệu lực hoặc không tồn tại." });
+
+                var groupNames = JsonSerializer.Deserialize<string[]>(selectedPriceList.CustomerGroupsJson) ?? [];
+                var creatorIds = JsonSerializer.Deserialize<Guid[]>(selectedPriceList.CreatorIdsJson) ?? [];
+                var branchIds = JsonSerializer.Deserialize<Guid[]>(selectedPriceList.BranchIdsJson) ?? [];
+                var scopedCreatorId = Guid.TryParse(http.User.FindFirstValue(ClaimTypes.NameIdentifier), out var currentUserId) ? currentUserId : Guid.Empty;
+                if (branchIds.Length > 0 || groupNames.Length > 0 && (customer?.GroupName is null
+                    || !groupNames.Contains(customer.GroupName, StringComparer.OrdinalIgnoreCase))
+                    || creatorIds.Length > 0 && !creatorIds.Contains(scopedCreatorId))
+                    return Results.BadRequest(new { message = "Bảng giá không áp dụng cho khách hàng, nhân viên hoặc chi nhánh hiện tại." });
+
+                listPrices = await db.PriceListItems.AsNoTracking()
+                    .Where(x => x.PriceListId == selectedPriceList.Id && productIds.Contains(x.ProductId))
+                    .ToDictionaryAsync(x => x.ProductId, x => x.Price, ct);
+                if (!selectedPriceList.AllowMissingProducts && listPrices.Count != productIds.Length)
+                    return Results.BadRequest(new { message = "Bảng giá chỉ cho phép bán mặt hàng đã được thêm vào bảng." });
+            }
+
             // ── Dựng snapshot dòng hàng + kiểm tra tồn kho ──────────────────────
             var lines = new List<OrderLine>(request.Lines.Count);
             foreach (var item in request.Lines)
@@ -143,10 +170,11 @@ public static class OrderEndpoints
                 // Giá bán mặc định là SalePrice của server; nếu client gửi unitPrice khác
                 // (đổi giá) thì chỉ Owner/Manager được phép — chặn thu ngân bán giá tuỳ ý.
                 var salePrice = product.SalePrice ?? 0;
-                var unitPrice = item.UnitPrice ?? salePrice;
-                var isPriceOverride = item.UnitPrice is not null && Round(item.UnitPrice.Value) != Round(salePrice);
+                var hasListPrice = listPrices.TryGetValue(product.Id, out var listPrice);
+                var unitPrice = hasListPrice ? listPrice : item.UnitPrice ?? salePrice;
+                var isPriceOverride = !hasListPrice && item.UnitPrice is not null && Round(item.UnitPrice.Value) != Round(salePrice);
                 // Sản phẩm chưa có giá bán (SalePrice null/0): thu ngân không được tự đặt giá.
-                var isUnpriced = salePrice <= 0;
+                var isUnpriced = !hasListPrice && salePrice <= 0;
                 if ((isPriceOverride || isUnpriced) && !IsManagerOrOwner(http))
                 {
                     return Results.BadRequest(new
@@ -218,6 +246,7 @@ public static class OrderEndpoints
                 CustomerPhone = customer?.Phone ?? Clean(request.CustomerPhone),
                 SoldByUserId = Guid.TryParse(http.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) ? userId : null,
                 SoldByName = http.User.FindFirstValue(ClaimTypes.Name),
+                PriceListId = selectedPriceList?.Id,
                 Channel = channel,
                 DeliveryAddress = Clean(request.DeliveryAddress),
                 RecipientName = Clean(request.RecipientName),
@@ -671,6 +700,7 @@ public static class OrderEndpoints
         order.Code,
         order.Status,
         order.Channel,
+        order.PriceListId,
         order.CustomerId,
         order.CustomerName,
         order.CustomerPhone,
@@ -704,6 +734,7 @@ public static class OrderEndpoints
         order.Code,
         order.Status,
         order.Channel,
+        order.PriceListId,
         order.CustomerId,
         order.CustomerName,
         order.CustomerPhone,
@@ -768,7 +799,8 @@ public static class OrderEndpoints
         IReadOnlyList<CreateOrderLineRequest>? Lines,
         IReadOnlyList<CreateOrderPaymentRequest>? Payments,
         int? PointsToRedeem,
-        bool? CreditOverpayment);
+        bool? CreditOverpayment,
+        Guid? PriceListId = null);
 
     public sealed record AddPaymentRequest(string Method, decimal Amount, string? Reference, bool Confirm);
 
@@ -812,6 +844,7 @@ public static class OrderEndpoints
         string Code,
         OrderStatus Status,
         SaleChannel Channel,
+        Guid? PriceListId,
         Guid? CustomerId,
         string? CustomerName,
         string? CustomerPhone,
@@ -845,6 +878,7 @@ public static class OrderEndpoints
         string Code,
         OrderStatus Status,
         SaleChannel Channel,
+        Guid? PriceListId,
         Guid? CustomerId,
         string? CustomerName,
         string? CustomerPhone,

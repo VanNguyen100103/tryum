@@ -359,6 +359,50 @@ namespace Tryum.Infrastructure.Persistence.Migrations
                     b.ToTable("products", (string)null);
                 });
 
+            modelBuilder.Entity("Tryum.Domain.Products.PriceList", b =>
+                {
+                    b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
+                    b.Property<bool>("AllowMissingProducts").HasColumnType("boolean");
+                    b.Property<bool>("AutoUpdateFromSource").HasColumnType("boolean");
+                    b.Property<decimal>("AdjustmentValue").HasPrecision(18, 2).HasColumnType("numeric(18,2)");
+                    b.Property<string>("AdjustmentType").IsRequired().HasMaxLength(12).HasColumnType("character varying(12)");
+                    b.Property<string>("BranchIdsJson").IsRequired().HasColumnType("jsonb");
+                    b.Property<string>("CreatorIdsJson").IsRequired().HasColumnType("jsonb");
+                    b.Property<string>("CustomerGroupsJson").IsRequired().HasColumnType("jsonb");
+                    b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+                    b.Property<DateTimeOffset?>("EndsAt").HasColumnType("timestamp with time zone");
+                    b.Property<bool>("IncludeSourceProducts").HasColumnType("boolean");
+                    b.Property<bool>("IsActive").ValueGeneratedOnAdd().HasColumnType("boolean").HasDefaultValue(true);
+                    b.Property<bool>("IsPercentage").HasColumnType("boolean");
+                    b.Property<string>("Name").IsRequired().HasMaxLength(160).HasColumnType("character varying(160)");
+                    b.Property<int>("RoundingUnit").HasColumnType("integer");
+                    b.Property<Guid?>("SourcePriceListId").HasColumnType("uuid");
+                    b.Property<string>("SourceType").IsRequired().HasMaxLength(24).HasColumnType("character varying(24)");
+                    b.Property<DateTimeOffset>("StartsAt").HasColumnType("timestamp with time zone");
+                    b.Property<Guid>("TenantId").HasColumnType("uuid");
+                    b.Property<DateTimeOffset>("UpdatedAt").HasColumnType("timestamp with time zone");
+                    b.Property<bool>("WarnOnMissingProducts").HasColumnType("boolean");
+                    b.HasKey("Id");
+                    b.HasIndex("TenantId", "Name").IsUnique().HasDatabaseName("ix_price_lists_tenant_name");
+                    b.ToTable("price_lists", (string)null);
+                });
+
+            modelBuilder.Entity("Tryum.Domain.Products.PriceListItem", b =>
+                {
+                    b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
+                    b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+                    b.Property<decimal>("Price").HasPrecision(18, 2).HasColumnType("numeric(18,2)");
+                    b.Property<Guid>("PriceListId").HasColumnType("uuid");
+                    b.Property<Guid>("ProductId").HasColumnType("uuid");
+                    b.Property<Guid>("TenantId").HasColumnType("uuid");
+                    b.Property<DateTimeOffset>("UpdatedAt").HasColumnType("timestamp with time zone");
+                    b.HasKey("Id");
+                    b.HasIndex("PriceListId");
+                    b.HasIndex("ProductId");
+                    b.HasIndex("TenantId", "PriceListId", "ProductId").IsUnique().HasDatabaseName("ix_price_list_items_tenant_list_product");
+                    b.ToTable("price_list_items", (string)null);
+                });
+
             modelBuilder.Entity("Tryum.Domain.Products.ProductImage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -414,6 +458,16 @@ namespace Tryum.Infrastructure.Persistence.Migrations
                     b.ToTable("product_images", (string)null);
                 });
 
+            modelBuilder.Entity("Tryum.Domain.Products.PriceListItem", b =>
+                {
+                    b.HasOne("Tryum.Domain.Products.PriceList", "PriceList")
+                        .WithMany("Items").HasForeignKey("PriceListId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("Tryum.Domain.Products.Product", "Product")
+                        .WithMany().HasForeignKey("ProductId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.Navigation("PriceList");
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Tryum.Domain.Sales.Order", b =>
                 {
                     b.Property<Guid>("Id")
@@ -437,6 +491,9 @@ namespace Tryum.Infrastructure.Persistence.Migrations
                     b.Property<string>("CouponCode")
                         .HasMaxLength(60)
                         .HasColumnType("character varying(60)");
+
+                    b.Property<Guid?>("PriceListId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1038,6 +1095,11 @@ namespace Tryum.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Tryum.Domain.Products.Product", b =>
                 {
                     b.Navigation("Images");
+                });
+
+            modelBuilder.Entity("Tryum.Domain.Products.PriceList", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Tryum.Domain.Sales.Order", b =>
