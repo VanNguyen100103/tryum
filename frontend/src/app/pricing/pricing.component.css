@@ -77,3 +77,33 @@ td{height:44px;padding:6px 10px;font-size:12px;line-height:1.2;border-bottom:1px
 .page-tools .file-button{position:relative}
 @media(max-width:1000px){.pricing-page{width:calc(100% - 28px)}.page-heading{align-items:flex-start;flex-direction:column}.page-tools{width:100%;flex-wrap:wrap}.page-tools .search{width:100%;min-width:0}.page-tools .toolbar-actions{margin-left:0}.workspace{grid-template-columns:230px minmax(0,1fr)}.price-list-menu{left:230px;width:min(360px,calc(100vw - 270px))}}
 @media(max-width:700px){.workspace{grid-template-columns:1fr}.list-panel{min-height:0}.price-list-menu{position:absolute;top:46px;left:8px;width:min(400px,calc(100vw - 48px));height:min(500px,70vh)}.page-heading h1{font-size:20px}}
+
+/* Match the denser KiotViet price-list view at desktop sizes. */
+.pricing-page{width:calc(100% - 64px);max-width:1600px;padding-top:14px;padding-bottom:10px}
+.page-heading{display:grid;grid-template-columns:250px minmax(0,1fr) auto;grid-template-rows:36px;align-items:center;column-gap:12px;margin-bottom:10px}
+.page-heading h1{grid-column:1;grid-row:1;font-size:20px;font-weight:650}
+.heading-create{grid-column:3;grid-row:1;grid-row:1}
+.page-tools{display:contents}
+.page-tools>.search{grid-column:2;grid-row:1;justify-self:start;width:min(500px,100%);min-width:0;height:34px}
+.page-tools>.toolbar-actions{grid-column:2 / 4;grid-row:1;justify-self:end;display:flex;gap:6px;pointer-events:none}
+.page-tools>.toolbar-actions>*{pointer-events:auto}
+.page-tools .secondary,.heading-create{height:32px;padding:5px 10px;border-radius:6px;font-size:12px;white-space:nowrap}
+.heading-create{border-color:#0875ed;color:#0875ed}
+.add-products{display:none!important}
+.workspace{grid-template-columns:250px minmax(0,1fr);gap:12px;min-height:calc(100vh - 270px)}
+.list-panel{min-height:calc(100vh - 270px);padding:14px 12px;background:#fff;border:0;border-radius:7px;box-shadow:none}
+.panel-title{font-size:13px}
+.side-filters{gap:15px;padding:12px 0 0;border:0}
+.price-list-control{margin-top:13px;min-height:34px;padding:3px 5px}
+.price-chip{height:23px;padding:1px 6px;display:inline-flex;align-items:center;gap:5px;border-radius:4px;background:#0875e8;color:#fff;font-size:12px;white-space:nowrap}
+.price-chip button{border:0;padding:0;background:none;color:inherit;font-size:15px;line-height:1;cursor:pointer}
+.price-list-menu{top:42px;left:250px;width:400px;height:min(600px,calc(100vh - 280px));min-height:280px}
+.table-panel{min-height:calc(100vh - 270px)}
+.table-scroll{border:0;border-radius:0;background:transparent}
+table{min-width:850px}
+th{height:36px;padding:7px 9px;background:#d8e5f5;border-bottom:1px solid #91b3df;font-size:11px}
+td{height:38px;padding:5px 9px;font-size:12px}
+.filter-row input{height:31px}
+.table-footer{background:transparent;border:0;padding:6px 0}
+@media(max-width:1000px){.pricing-page{width:calc(100% - 28px)}.page-heading{grid-template-columns:230px minmax(0,1fr) auto}.page-tools>.search{grid-column:2}.page-tools>.toolbar-actions{grid-column:2 / 4}.workspace{grid-template-columns:230px minmax(0,1fr)}.price-list-menu{left:230px}}
+@media(max-width:700px){.page-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.heading-create{margin-left:auto}.page-tools{display:flex;flex:1 0 100%;flex-wrap:wrap}.page-tools>.search{width:100%;min-width:0}.page-tools>.toolbar-actions{display:flex;position:static;margin-left:0}.workspace{grid-template-columns:1fr}.list-panel{min-height:0}}

@@ -1,10 +1,11 @@
 <main class="pricing-page">
   <header class="page-heading">
     <h1>{{ pageTitle() }}</h1>
+    <button class="secondary heading-create" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
     <div class="page-tools">
       <label class="search"><i class="pi pi-search"></i><input [ngModel]="search()" (ngModelChange)="setSearch($event)" placeholder="Theo mã, tên hàng" /></label>
       <div class="toolbar-actions">
-        <button class="secondary" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
+        <button class="secondary add-products" type="button" [disabled]="!selectedCustomLists().length" (click)="addAllProducts()"><i class="pi pi-plus"></i> Thêm hàng hóa</button>
         <label class="secondary file-button" [class.disabled]="!selectedCustomLists().length"><i class="pi pi-file-import"></i> Import<input type="file" accept=".csv,text/csv" [disabled]="!selectedCustomLists().length" (change)="importCsv($event)" /></label>
         <button class="secondary" type="button" [disabled]="!selectedCustomLists().length" (click)="exportCsv()"><i class="pi pi-file-export"></i> Xuất file</button>
       </div>
@@ -18,7 +19,7 @@
       <div class="panel-title"><strong>Bảng giá</strong><button class="link" type="button" (click)="openCreate()">Tạo mới</button></div>
       <div class="price-list-control" (click)="openListPicker()" (keydown.enter)="openListPicker()" (keydown.space)="$event.preventDefault(); openListPicker()" tabindex="0" role="button" aria-label="Chọn bảng giá">
         @for (list of selectedLists(); track list.id) {
-          <button class="price-chip" type="button" (click)="$event.stopPropagation(); removeSelectedList(list.id)" [attr.aria-label]="'Bỏ chọn ' + list.name">{{ list.name }} <span>×</span></button>
+          <span class="price-chip">{{ list.name }} <button type="button" (click)="$event.stopPropagation(); removeSelectedList(list.id)" [attr.aria-label]="'Bỏ chọn ' + list.name">×</button></span>
         } @empty { <span class="placeholder">Chọn bảng giá</span> }
         <span class="chevron">⌄</span>
       </div>
@@ -39,7 +40,7 @@
             <label class="menu-option"><input type="checkbox" [checked]="pendingSelectedIds().includes(list.id)" (change)="togglePendingList(list.id, $any($event.target).checked)" /><span>{{ list.name }}</span>@if (!list.isCommon) { <button class="icon-button" type="button" (click)="$event.preventDefault(); $event.stopPropagation(); openEdit(list)" aria-label="Sửa bảng giá"><i class="pi pi-pencil"></i></button> }</label>
           }
         </div>
-        <footer><button class="link" type="button" (click)="closeListPicker()">Bỏ qua</button><button class="primary" type="button" (click)="applyPriceListSelection()">Áp dụng</button></footer>
+        <footer><button class="link" type="button" (click)="pendingSelectedIds().length ? pendingSelectedIds.set([]) : selectAllPriceLists()">{{ pendingSelectedIds().length ? 'Bỏ chọn tất cả' : 'Chọn tất cả' }}</button><button class="primary" type="button" (click)="applyPriceListSelection()">Áp dụng</button></footer>
       </section>
     }
 

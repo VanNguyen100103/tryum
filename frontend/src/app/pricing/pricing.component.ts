@@ -97,7 +97,7 @@ export class PricingComponent implements OnInit {
   readonly selectedCustomLists = computed(() => this.selectedLists().filter(list => !list.isCommon));
   readonly pageTitle = computed(() => this.selectedCustomLists().length === 1
     ? this.selectedCustomLists()[0].name
-    : this.selectedCustomLists().length > 1 ? `${this.selectedCustomLists().length} bảng giá` : 'Thiết lập giá');
+    : this.selectedCustomLists().length > 1 ? `${this.selectedCustomLists().length} bảng giá` : 'Bảng giá chung');
 
   ngOnInit(): void { this.loadLists(); }
 
