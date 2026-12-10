@@ -45,7 +45,14 @@ export class PricingComponent implements OnInit {
   readonly pageSize = 15;
   readonly lists = signal<PriceList[]>([]);
   readonly displayLists = computed(() => [{ ...COMMON_PRICE_LIST, itemCount: this.totalProducts() }, ...this.lists()]);
+  readonly filteredDisplayLists = computed(() => {
+    const term = this.listPickerQuery().trim().toLocaleLowerCase('vi-VN');
+    return this.displayLists().filter(list => !term || list.name.toLocaleLowerCase('vi-VN').includes(term));
+  });
   readonly selectedIds = signal<string[]>([COMMON_PRICE_LIST.id]);
+  readonly pendingSelectedIds = signal<string[]>([COMMON_PRICE_LIST.id]);
+  readonly listPickerOpen = signal(false);
+  readonly listPickerQuery = signal('');
   readonly rows = signal<PriceRow[]>([]);
   readonly totalProducts = signal(0);
   readonly page = signal(1);
@@ -121,10 +128,31 @@ export class PricingComponent implements OnInit {
     this.setSelected(this.selectedIds());
   }
 
-  toggleList(id: string, checked: boolean): void {
-    let ids = this.selectedIds().filter(value => value !== id);
+  openListPicker(): void {
+    if (!this.listPickerOpen()) this.pendingSelectedIds.set(this.selectedIds());
+    this.listPickerQuery.set('');
+    this.listPickerOpen.set(true);
+  }
+
+  closeListPicker(): void { this.listPickerOpen.set(false); }
+
+  togglePendingList(id: string, checked: boolean): void {
+    let ids = this.pendingSelectedIds().filter(value => value !== id);
     if (checked) ids = [...ids, id].slice(-5);
-    this.setSelected(ids);
+    this.pendingSelectedIds.set(ids);
+  }
+
+  selectAllPriceLists(): void {
+    this.pendingSelectedIds.set(this.filteredDisplayLists().slice(0, 5).map(list => list.id));
+  }
+
+  applyPriceListSelection(): void {
+    this.listPickerOpen.set(false);
+    this.setSelected(this.pendingSelectedIds());
+  }
+
+  removeSelectedList(id: string): void {
+    this.setSelected(this.selectedIds().filter(value => value !== id));
   }
 
   private setSelected(ids: string[]): void {
@@ -170,9 +198,10 @@ export class PricingComponent implements OnInit {
     });
   }
 
-  openCreate(): void { this.editingId.set(null); this.draft.set(emptyDraft()); this.activeTab.set('info'); this.dialogOpen.set(true); }
+  openCreate(): void { this.listPickerOpen.set(false); this.editingId.set(null); this.draft.set(emptyDraft()); this.activeTab.set('info'); this.dialogOpen.set(true); }
 
   openEdit(list: PriceList): void {
+    this.listPickerOpen.set(false);
     this.editingId.set(list.id);
     this.draft.set({
       ...emptyDraft(), ...list,
@@ -260,7 +289,7 @@ export class PricingComponent implements OnInit {
   }
 
   setDraft(field: keyof PriceListDraft, value: unknown): void { this.draft.update(current => ({ ...current, [field]: value })); }
-  format(value: number | null): string { return value == null ? '—' : value.toLocaleString('vi-VN'); }
+  format(value: number | null): string { return value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   private csv(text: string): string[] { return text.split(',').map(value => value.trim()).filter(Boolean); }
   private parseCsvLine(line: string): string[] {
     const values: string[] = []; let value = ''; let quoted = false;

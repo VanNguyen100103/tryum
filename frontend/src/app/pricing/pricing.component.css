@@ -28,3 +28,52 @@ td{height:44px;padding:8px 9px;border-bottom-color:#dfe4eb}
 .pagination .secondary{padding:5px 9px}
 .pagination span{min-width:24px;text-align:center}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.list-panel{min-height:0}.search{min-width:0}}
+
+/* Layout aligned to the reference price-list screen. */
+.pricing-page{width:min(calc(100% - 48px),1600px);max-width:1600px;padding:12px 0 24px;box-sizing:border-box}
+.page-heading{min-height:34px;margin-bottom:12px;gap:18px}
+.page-heading h1{flex:none;font-size:20px;font-weight:650;white-space:nowrap}
+.page-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:1;min-width:0}
+.page-tools .search{width:min(500px,45%);min-width:300px;height:34px;border-radius:6px}
+.page-tools .toolbar-actions{margin-left:auto;flex-wrap:nowrap}
+.page-tools .secondary{height:34px;padding:6px 10px;font-size:12px;border-radius:6px;white-space:nowrap}
+.workspace{position:relative;grid-template-columns:250px minmax(0,1fr);gap:12px;min-height:calc(100vh - 250px)}
+.list-panel{position:relative;min-height:calc(100vh - 250px);padding:14px 12px;background:#fff;border:1px solid #e0e3e8;border-radius:7px;box-shadow:none}
+.panel-title{font-size:13px}
+.side-filters{align-content:start;gap:15px;border-top:0;padding:12px 0 0}
+.side-filters label{gap:6px;font-size:12px}
+.side-filters label strong{font-size:13px;font-weight:600}
+.side-filters input,.side-filters select{height:34px;font-size:12px;border-radius:6px}
+.price-list-control{min-height:34px;margin-top:13px;padding:4px 6px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;border:1px solid #cbd2dc;border-radius:6px;background:#fff;cursor:pointer}
+.price-list-control:focus-visible{outline:2px solid #1677e8;outline-offset:1px}
+.price-chip{height:24px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:4px;padding:2px 7px;background:#0875e8;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+.price-chip span{font-size:16px;line-height:12px;opacity:.85}
+.placeholder{color:#7a8797;font-size:12px}
+.chevron{margin-left:auto;color:#34445a;font-size:16px;line-height:16px}
+.price-list-menu{position:absolute;z-index:30;top:42px;left:250px;width:min(400px,calc(100vw - 300px));height:min(600px,calc(100vh - 270px));min-height:320px;display:flex;flex-direction:column;background:#fff;border:1px solid #dfe3e8;border-radius:7px;box-shadow:0 12px 28px #14203330}
+.price-list-menu>header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:13px}
+.menu-search{height:34px;margin:4px 16px 10px;padding:0 9px;display:flex;align-items:center;gap:8px;border:1px solid #1677e8;border-radius:6px;color:#738196}
+.menu-search input{width:100%;border:0;outline:0;font:inherit;font-size:12px}
+.menu-options{overflow:auto;flex:1}
+.menu-option{min-height:38px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
+.menu-option:hover{background:#f0f6fd}
+.menu-option input{accent-color:#0875e8}
+.menu-option span{flex:1}
+.price-list-menu>footer{min-height:52px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5e8ed}
+.price-list-menu .primary{padding:7px 12px;border-radius:6px;font-size:12px}
+.table-panel{min-width:0;min-height:calc(100vh - 250px);background:transparent;border:0;border-radius:0;box-shadow:none}
+.table-scroll{background:#fff;border:1px solid #e0e3e8;border-radius:6px;overflow:auto}
+table{min-width:850px;font-size:12px}
+th{height:38px;padding:8px 10px;background:#e4ebf5;color:#171c24;font-size:11px;font-weight:600;border-bottom:1px solid #9fb9dc}
+td{height:44px;padding:6px 10px;font-size:12px;line-height:1.2;border-bottom:1px solid #e3e5e9}
+.product-name{white-space:nowrap;max-width:1px;overflow:hidden;text-overflow:ellipsis}
+.sku{color:#20252d}
+.price-col{min-width:140px}
+.number{font-variant-numeric:tabular-nums}
+.price-input{width:120px;height:28px;padding:3px 7px;border-radius:5px;font-size:12px}
+.filter-row input{height:31px;padding:5px 8px;border-radius:5px;font-size:12px}
+.table-footer{padding:8px 10px;background:#fff;border:1px solid #e0e3e8;border-top:0;border-radius:0 0 6px 6px}
+.pagination .secondary{padding:5px 9px;font-size:11px}
+.page-tools .file-button{position:relative}
+@media(max-width:1000px){.pricing-page{width:calc(100% - 28px)}.page-heading{align-items:flex-start;flex-direction:column}.page-tools{width:100%;flex-wrap:wrap}.page-tools .search{width:100%;min-width:0}.page-tools .toolbar-actions{margin-left:0}.workspace{grid-template-columns:230px minmax(0,1fr)}.price-list-menu{left:230px;width:min(360px,calc(100vw - 270px))}}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.list-panel{min-height:0}.price-list-menu{position:absolute;top:46px;left:8px;width:min(400px,calc(100vw - 48px));height:min(500px,70vh)}.page-heading h1{font-size:20px}}

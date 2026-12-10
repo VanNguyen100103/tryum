@@ -1,7 +1,14 @@
 <main class="pricing-page">
   <header class="page-heading">
-    <div><p class="eyebrow">HÀNG HÓA</p><h1>{{ pageTitle() }}</h1></div>
-    <button class="primary" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
+    <h1>{{ pageTitle() }}</h1>
+    <div class="page-tools">
+      <label class="search"><i class="pi pi-search"></i><input [ngModel]="search()" (ngModelChange)="setSearch($event)" placeholder="Theo mã, tên hàng" /></label>
+      <div class="toolbar-actions">
+        <button class="secondary" type="button" (click)="openCreate()"><i class="pi pi-plus"></i> Bảng giá</button>
+        <label class="secondary file-button" [class.disabled]="!selectedCustomLists().length"><i class="pi pi-file-import"></i> Import<input type="file" accept=".csv,text/csv" [disabled]="!selectedCustomLists().length" (change)="importCsv($event)" /></label>
+        <button class="secondary" type="button" [disabled]="!selectedCustomLists().length" (click)="exportCsv()"><i class="pi pi-file-export"></i> Xuất file</button>
+      </div>
+    </div>
   </header>
 
   @if (error()) { <div class="notice" role="status">{{ error() }} <button type="button" (click)="error.set('')" aria-label="Đóng">×</button></div> }
@@ -9,37 +16,41 @@
   <section class="workspace">
     <aside class="list-panel">
       <div class="panel-title"><strong>Bảng giá</strong><button class="link" type="button" (click)="openCreate()">Tạo mới</button></div>
-      <p class="hint">Chọn tối đa 5 bảng để so sánh.</p>
-      <div class="list-options">
-        @for (list of displayLists(); track list.id) {
-          <label class="list-option" [class.chosen]="selectedIds().includes(list.id)">
-            <input type="checkbox" [checked]="selectedIds().includes(list.id)" (change)="toggleList(list.id, $any($event.target).checked)" />
-            <span class="list-option__name">{{ list.name }}<small>{{ list.isCommon ? (totalProducts() + ' mặt hàng · Giá cơ sở') : (list.itemCount + ' mặt hàng · ' + (list.status === 'Active' ? 'Đang áp dụng' : list.status === 'Scheduled' ? 'Chưa đến hạn' : list.status === 'Expired' ? 'Hết hạn' : 'Tạm ngưng')) }}</small></span>
-            @if (!list.isCommon) { <button type="button" class="icon-button" (click)="$event.preventDefault(); openEdit(list)" aria-label="Sửa bảng giá"><i class="pi pi-pencil"></i></button> }
-          </label>
-        }
+      <div class="price-list-control" (click)="openListPicker()" (keydown.enter)="openListPicker()" (keydown.space)="$event.preventDefault(); openListPicker()" tabindex="0" role="button" aria-label="Chọn bảng giá">
+        @for (list of selectedLists(); track list.id) {
+          <button class="price-chip" type="button" (click)="$event.stopPropagation(); removeSelectedList(list.id)" [attr.aria-label]="'Bỏ chọn ' + list.name">{{ list.name }} <span>×</span></button>
+        } @empty { <span class="placeholder">Chọn bảng giá</span> }
+        <span class="chevron">⌄</span>
       </div>
       <div class="side-filters">
-        <label><strong>Nhóm hàng</strong><input [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)" placeholder="Tìm nhóm hàng" /></label>
+        <label><strong>Nhóm hàng</strong><input [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)" placeholder="Chọn nhóm hàng" /></label>
         <label><strong>Tồn kho</strong><select [ngModel]="stockFilter()" (ngModelChange)="stockFilter.set($event)"><option value="all">Tất cả</option><option value="in-stock">Còn hàng</option><option value="out-of-stock">Hết hàng</option></select></label>
         <label><strong>Giá bán</strong><select [ngModel]="compareOperator()" (ngModelChange)="compareOperator.set($event)"><option value="">Chọn điều kiện</option><option value="<">Nhỏ hơn</option><option value="<=">Nhỏ hơn hoặc bằng</option><option value="=">Bằng</option><option value=">">Lớn hơn</option></select></label>
         <label><span>So sánh với</span><select [ngModel]="compareField()" (ngModelChange)="compareField.set($event)"><option value="costPrice">Giá vốn</option><option value="salePrice">Giá bán chung</option></select></label>
       </div>
-      <div class="list-panel__footer"><span>{{ selectedIds().length }} / 5 đang xem</span>@if (selectedIds().length) { <button class="link" type="button" (click)="setSelected([])">Bỏ chọn</button> }</div>
     </aside>
 
+    @if (listPickerOpen()) {
+      <section class="price-list-menu" aria-label="Danh sách bảng giá" (click)="$event.stopPropagation()">
+        <header><strong>Bảng giá</strong><button class="link" type="button" (click)="openCreate()">Tạo mới</button></header>
+        <label class="menu-search"><i class="pi pi-search"></i><input [ngModel]="listPickerQuery()" (ngModelChange)="listPickerQuery.set($event)" placeholder="Tìm kiếm" /></label>
+        <div class="menu-options">
+          @for (list of filteredDisplayLists(); track list.id) {
+            <label class="menu-option"><input type="checkbox" [checked]="pendingSelectedIds().includes(list.id)" (change)="togglePendingList(list.id, $any($event.target).checked)" /><span>{{ list.name }}</span>@if (!list.isCommon) { <button class="icon-button" type="button" (click)="$event.preventDefault(); $event.stopPropagation(); openEdit(list)" aria-label="Sửa bảng giá"><i class="pi pi-pencil"></i></button> }</label>
+          }
+        </div>
+        <footer><button class="link" type="button" (click)="closeListPicker()">Bỏ qua</button><button class="primary" type="button" (click)="applyPriceListSelection()">Áp dụng</button></footer>
+      </section>
+    }
+
     <section class="table-panel">
-      <div class="toolbar">
-        <label class="search"><i class="pi pi-search"></i><input [ngModel]="search()" (ngModelChange)="setSearch($event)" placeholder="Theo mã, tên hàng" /></label>
-        <div class="toolbar-actions"><button type="button" class="secondary" [disabled]="!selectedCustomLists().length" (click)="addAllProducts()"><i class="pi pi-plus"></i> Thêm hàng hóa</button><label class="secondary file-button" [class.disabled]="!selectedCustomLists().length"><i class="pi pi-file-import"></i> Import<input type="file" accept=".csv,text/csv" [disabled]="!selectedCustomLists().length" (change)="importCsv($event)" /></label><button type="button" class="secondary" [disabled]="!selectedCustomLists().length" (click)="exportCsv()"><i class="pi pi-file-export"></i> Xuất file</button></div>
-      </div>
       @if (selectedLists().length) {
         <div class="table-scroll"><table>
           <thead><tr><th>Mã hàng</th><th>Tên hàng</th><th>Giá vốn</th>@for (list of selectedLists(); track list.id) { <th class="price-col">{{ list.name }}@if (!list.isCommon) { <button class="mini-link" type="button" (click)="openEdit(list)" aria-label="Sửa">⋯</button> }</th> }</tr>
           <tr class="filter-row"><td><input [ngModel]="skuFilter()" (ngModelChange)="skuFilter.set($event)" placeholder="Tìm mã hàng" /></td><td><input [ngModel]="nameFilter()" (ngModelChange)="nameFilter.set($event)" placeholder="Tìm tên hàng" /></td><td colspan="20"></td></tr></thead>
           <tbody>
             @for (row of filteredRows(); track row.id) {
-              <tr><td class="sku">{{ row.sku }}</td><td>{{ row.name }}<small class="category">{{ row.categoryPath || '' }}</small></td><td class="number">{{ format(row.costPrice) }}</td>
+              <tr><td class="sku">{{ row.sku }}</td><td class="product-name">{{ row.name }}</td><td class="number">{{ format(row.costPrice) }}</td>
                 @for (list of selectedLists(); track list.id) { <td class="number">@if (list.isCommon) { {{ format(row.salePrice) }} } @else { <input class="price-input" [value]="row.prices?.[list.id] ?? ''" (change)="updatePrice(row, list.id, $any($event.target).value)" placeholder="Thêm giá" aria-label="Giá {{ list.name }} cho {{ row.name }}" /> }</td> }
               </tr>
             } @empty { <tr><td class="empty-cell" [attr.colspan]="3 + selectedLists().length">{{ loading() ? 'Đang tải hàng hóa…' : 'Không tìm thấy hàng hóa phù hợp.' }}</td></tr> }
