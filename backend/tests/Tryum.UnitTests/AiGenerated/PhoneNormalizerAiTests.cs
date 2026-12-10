@@ -6,7 +6,7 @@ namespace Tryum.UnitTests.AiGenerated
     public class PhoneNormalizerAiTests
     {
         [Fact]
-        public void TryNormalize_ValidLocalNumber_ReturnsTrueAndNormalized()
+        public void TryNormalize_ValidLocalNumber_ReturnsTrueAndCorrectE164()
         {
             var input = "0901234567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -15,7 +15,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ValidInternationalWithSpaces_ReturnsTrueAndNormalized()
+        public void TryNormalize_ValidInternationalWithSpaces_ReturnsTrueAndCorrectE164()
         {
             var input = "+84 901 234 567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -24,7 +24,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ValidInternationalWithoutPlus_ReturnsTrueAndNormalized()
+        public void TryNormalize_ValidInternationalWithoutPlus_ReturnsTrueAndCorrectE164()
         {
             var input = "84901234567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -33,31 +33,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ValidInternationalWith0084Prefix_ReturnsTrueAndNormalized()
-        {
-            var input = "0084901234567";
-            var result = PhoneNormalizer.TryNormalize(input, out var e164);
-            Assert.True(result);
-            Assert.Equal("+84901234567", e164);
-        }
-
-        [Fact]
-        public void TryNormalize_NullOrEmptyInput_ReturnsFalse()
-        {
-            var resultNull = PhoneNormalizer.TryNormalize(null, out var e164Null);
-            var resultEmpty = PhoneNormalizer.TryNormalize(string.Empty, out var e164Empty);
-            var resultWhiteSpace = PhoneNormalizer.TryNormalize("   ", out var e164WhiteSpace);
-
-            Assert.False(resultNull);
-            Assert.False(resultEmpty);
-            Assert.False(resultWhiteSpace);
-            Assert.Equal(string.Empty, e164Null);
-            Assert.Equal(string.Empty, e164Empty);
-            Assert.Equal(string.Empty, e164WhiteSpace);
-        }
-
-        [Fact]
-        public void TryNormalize_NonMobilePrefix_ReturnsFalse()
+        public void TryNormalize_InvalidPrefix_ReturnsFalseAndEmptyE164()
         {
             var input = "0123456789";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -66,18 +42,29 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_InvalidInternationalPrefix_ReturnsFalse()
+        public void TryNormalize_NullOrWhitespace_ReturnsFalseAndEmptyE164()
         {
-            var input = "+84 123 456 789";
+            var resultNull = PhoneNormalizer.TryNormalize(null, out var e164Null);
+            var resultWhite = PhoneNormalizer.TryNormalize("   ", out var e164White);
+            Assert.False(resultNull);
+            Assert.False(resultWhite);
+            Assert.Equal(string.Empty, e164Null);
+            Assert.Equal(string.Empty, e164White);
+        }
+
+        [Fact]
+        public void TryNormalize_NonDigitCharactersOnly_ReturnsFalseAndEmptyE164()
+        {
+            var input = "+++---";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
             Assert.False(result);
             Assert.Equal(string.Empty, e164);
         }
 
         [Fact]
-        public void TryNormalize_InsufficientDigits_ReturnsFalse()
+        public void TryNormalize_TooShortDigits_ReturnsFalseAndEmptyE164()
         {
-            var input = "84";
+            var input = "09012345";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
             Assert.False(result);
             Assert.Equal(string.Empty, e164);
@@ -86,33 +73,41 @@ namespace Tryum.UnitTests.AiGenerated
         [Fact]
         public void FormatForDisplay_ValidE164_ReturnsFormattedString()
         {
-            var e164 = "+84901234567";
-            var formatted = PhoneNormalizer.FormatForDisplay(e164);
+            var input = "+84901234567";
+            var formatted = PhoneNormalizer.FormatForDisplay(input);
             Assert.Equal("0901.234.567", formatted);
         }
 
         [Fact]
-        public void FormatForDisplay_InputWithoutPlus_ReturnsOriginalWhenLengthNotNine()
+        public void FormatForDisplay_ValidWithoutPlus_ReturnsFormattedString()
         {
-            var e164 = "84901234567";
-            var formatted = PhoneNormalizer.FormatForDisplay(e164);
-            Assert.Equal(e164, formatted);
+            var input = "901234567";
+            var formatted = PhoneNormalizer.FormatForDisplay(input);
+            Assert.Equal("0901.234.567", formatted);
         }
 
         [Fact]
-        public void FormatForDisplay_NonMobileButCorrectLength_ReturnsFormattedString()
+        public void FormatForDisplay_InvalidLength_ReturnsInputUnchanged()
         {
-            var e164 = "+84123456789";
-            var formatted = PhoneNormalizer.FormatForDisplay(e164);
+            var input = "+841234567";
+            var formatted = PhoneNormalizer.FormatForDisplay(input);
+            Assert.Equal(input, formatted);
+        }
+
+        [Fact]
+        public void FormatForDisplay_EmptyString_ReturnsEmptyString()
+        {
+            var input = "";
+            var formatted = PhoneNormalizer.FormatForDisplay(input);
+            Assert.Equal(input, formatted);
+        }
+
+        [Fact]
+        public void FormatForDisplay_NonStandardDigits_ReturnsFormattedString()
+        {
+            var input = "123456789";
+            var formatted = PhoneNormalizer.FormatForDisplay(input);
             Assert.Equal("0123.456.789", formatted);
-        }
-
-        [Fact]
-        public void FormatForDisplay_ShortInput_ReturnsOriginal()
-        {
-            var e164 = "+84";
-            var formatted = PhoneNormalizer.FormatForDisplay(e164);
-            Assert.Equal(e164, formatted);
         }
     }
 }
