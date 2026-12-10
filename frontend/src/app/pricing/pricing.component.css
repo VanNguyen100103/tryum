@@ -104,6 +104,8 @@ th{height:36px;padding:7px 9px;background:#d8e5f5;border-bottom:1px solid #91b3d
 td{height:44px;padding:6px 9px;font-size:12px}
 .filter-row input{height:31px}
 .table-footer{background:transparent;border:0;padding:6px 0}
-@media(min-width:1200px){.pricing-page{width:calc(100% + 48px);margin-left:-24px}}
+@media(min-width:1001px) and (max-width:1649px){.pricing-page{width:100%;margin-left:0}}
+@media(min-width:1650px){.pricing-page{width:calc(100% + 48px);margin-left:-24px}}
 @media(max-width:1000px){.pricing-page{width:100%;margin-left:0}.page-heading{grid-template-columns:230px minmax(0,1fr)}.page-tools{grid-template-columns:minmax(0,1fr) auto}.page-tools>.search{grid-column:1}.page-tools>.toolbar-actions{grid-column:2}.workspace{grid-template-columns:230px minmax(0,1fr)}.price-list-menu{left:230px}}
 @media(max-width:700px){.page-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.page-tools{display:flex;flex:1 0 100%;flex-wrap:wrap}.page-tools>.search{width:100%;min-width:0}.page-tools>.toolbar-actions{display:flex;position:static;margin-left:0;flex-wrap:wrap}.workspace{grid-template-columns:1fr}.list-panel{min-height:0}}
+
