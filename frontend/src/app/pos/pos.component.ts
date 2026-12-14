@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { AuthService } from '../core/services/auth.service';
 import {
@@ -237,6 +237,7 @@ const ORDER_STATUS_LABEL: Record<string, string> = {
 })
 export class PosComponent implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
+  private readonly route = inject(ActivatedRoute);
   private readonly sales = inject(SalesService);
   private readonly shipping = inject(ShippingService);
   private readonly toast = inject(ToastService);
@@ -466,6 +467,7 @@ export class PosComponent implements OnInit, OnDestroy {
   private clockTimer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    if (this.route.snapshot.queryParamMap.get('channel') === 'Delivery') this.setChannel('Delivery');
     this.loadProducts();
     this.loadAvailablePriceLists();
     this.sales.getStore().subscribe({ next: (store) => this.store.set(store) });

@@ -1,0 +1,705 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=e9]:
+      - heading "Navigation Menu" [level=2] [ref=e10]
+      - generic [ref=e11]:
+        - link "Homepage" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e17]:
+          - navigation "Global" [ref=e18]:
+            - list [ref=e19]:
+              - listitem [ref=e20]:
+                - button "Products" [ref=e22] [cursor=pointer]
+              - listitem [ref=e25]:
+                - button "Developers" [ref=e27] [cursor=pointer]
+              - listitem [ref=e30]:
+                - button "Businesses" [ref=e32] [cursor=pointer]
+              - listitem [ref=e35]:
+                - button "Resources" [ref=e37] [cursor=pointer]
+              - listitem [ref=e40]:
+                - link "Pricing" [ref=e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=e42]:
+            - button "Search or jump to, type / to search" [ref=e44] [cursor=pointer]
+            - generic [ref=e50]:
+              - link "Sign in" [ref=e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVanNguyen100103%2Ftryum%2Factions
+              - link "Sign up" [ref=e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E%2Factions%2Findex&source=header-repo&source_repo=VanNguyen100103%2Ftryum
+              - button "Appearance settings" [ref=e58] [cursor=pointer]
+  - main [ref=e65]:
+    - generic [ref=e70]:
+      - complementary "Actions" [ref=e71]:
+        - navigation "Workflows" [ref=e75]:
+          - link "All workflows" [ref=e78] [cursor=pointer]:
+            - /url: /VanNguyen100103/tryum/actions
+          - generic [ref=e84]:
+            - heading "Workflows" [level=2] [ref=e86]
+            - generic [ref=e94]:
+              - link "a11y" [ref=e96] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/a11y.yml
+              - link "ai-dev" [ref=e99] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/ai-dev.yml
+              - link "auto-maintain" [ref=e102] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/auto-maintain.yml
+              - link "build-api" [ref=e105] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/build-api.yml
+              - link "CI" [ref=e108] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/ci.yml
+              - link "dast" [ref=e111] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/dast.yml
+              - link "Dependabot Updates" [ref=e114] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/dependabot/dependabot-updates
+              - link "deploy-web" [ref=e117] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/deploy-web.yml
+              - link "nightly-check" [ref=e120] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/nightly-check.yml
+              - link "pentest-ai" [ref=e123] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/pentest-ai.yml
+              - link "security" [ref=e126] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/security.yml
+              - link "uptime" [ref=e129] [cursor=pointer]:
+                - /url: /VanNguyen100103/tryum/actions/workflows/uptime.yml
+        - generic [ref=e132]:
+          - navigation "Management" [ref=e134]:
+            - heading [level=2] [ref=e138]:
+              - button "Management" [ref=e139] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=e148] [cursor=pointer]
+      - generic [ref=e151]:
+        - generic [ref=e155]:
+          - heading "All workflows" [level=1] [ref=e157]
+          - generic [ref=e158]: Showing runs from all workflows
+        - generic [ref=e162]:
+          - search "Filter workflow runs" [ref=e163]:
+            - form "Filter workflow runs" [ref=e164]:
+              - generic [ref=e167]:
+                - combobox "Filter workflow runs" [ref=e171]
+                - button "Search" [ref=e172] [cursor=pointer]
+          - region "Workflow runs" [ref=e175]:
+            - group "Workflow runs results" [ref=e176]:
+              - generic [ref=e178]:
+                - heading "Workflow runs" [level=2] [ref=e179]
+                - generic [ref=e180]:
+                  - heading "477 workflow runs" [level=3] [ref=e1226]
+                  - 'button "Auto-refresh: 30s" [ref=e182] [cursor=pointer]'
+                  - toolbar "Workflow run filters" [ref=e187]:
+                    - generic [ref=e188]:
+                      - button "Workflow" [ref=e189] [cursor=pointer]
+                      - button "Event" [ref=e192] [cursor=pointer]
+                      - button "Status" [ref=e195] [cursor=pointer]
+                    - button "More items" [ref=e204] [cursor=pointer]
+                - list "Workflow runs" [ref=e207]:
+                  - 'listitem "currently running: Run 104 of security. fix(pricing): keep layout centered at browser zoom" [ref=e208]':
+                    - heading [level=4] [ref=e1227]:
+                      - 'link "fix(pricing): keep layout centered at browser zoom" [ref=e1228] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48586010741
+                    - generic [ref=e213]: "currently running:"
+                    - generic [ref=e224]:
+                      - strong [ref=e225]: security
+                      - generic [ref=e226]: "#104:"
+                      - generic [ref=e227]: Commit
+                      - link "75de985" [ref=e228] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/75de985ec8b0effa8b2ec9143d26d041e994bd20
+                      - generic [ref=e229]: pushed
+                      - generic [ref=e230]: by
+                      - link "VanNguyen100103" [ref=e231] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e232]:
+                      - link "main" [ref=e234] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e235]:
+                        - generic "Dec 10, 2026, 10:54 PM GMT+7" [ref=e1230]: 1 minute ago
+                        - generic [ref=e240]: In progress
+                    - button "More actions for workflow run 104" [ref=e245] [cursor=pointer]
+                  - 'listitem "queued: Run 35 of deploy-web. fix(pricing): keep layout centered at browser zoom" [ref=e248]':
+                    - heading [level=4] [ref=e1231]:
+                      - 'link "fix(pricing): keep layout centered at browser zoom" [ref=e1232] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48586010503
+                    - generic [ref=e253]: "queued:"
+                    - generic [ref=e263]:
+                      - strong [ref=e264]: deploy-web
+                      - generic [ref=e265]: "#35:"
+                      - generic [ref=e266]: Commit
+                      - link "75de985" [ref=e267] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/75de985ec8b0effa8b2ec9143d26d041e994bd20
+                      - generic [ref=e268]: pushed
+                      - generic [ref=e269]: by
+                      - link "VanNguyen100103" [ref=e270] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e271]:
+                      - link "main" [ref=e273] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e274]:
+                        - generic "Dec 10, 2026, 10:54 PM GMT+7" [ref=e1234]: 1 minute ago
+                        - generic [ref=e279]: Queued
+                    - button "More actions for workflow run 35" [ref=e284] [cursor=pointer]
+                  - 'listitem "queued: Run 146 of CI. fix(pricing): keep layout centered at browser zoom" [ref=e287]':
+                    - heading [level=4] [ref=e1235]:
+                      - 'link "fix(pricing): keep layout centered at browser zoom" [ref=e1236] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48586010420
+                    - generic [ref=e292]: "queued:"
+                    - generic [ref=e302]:
+                      - strong [ref=e303]: CI
+                      - generic [ref=e304]: "#146:"
+                      - generic [ref=e305]: Commit
+                      - link "75de985" [ref=e306] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/75de985ec8b0effa8b2ec9143d26d041e994bd20
+                      - generic [ref=e307]: pushed
+                      - generic [ref=e308]: by
+                      - link "VanNguyen100103" [ref=e309] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e310]:
+                      - link "main" [ref=e312] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e313]:
+                        - generic "Dec 10, 2026, 10:54 PM GMT+7" [ref=e1238]: 1 minute ago
+                        - generic [ref=e318]: Queued
+                    - button "More actions for workflow run 146" [ref=e323] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 103 of security. fix(pricing): correct toolbar and comparison filters" [ref=e326]':
+                    - heading [level=4] [ref=e1239]:
+                      - 'link "fix(pricing): correct toolbar and comparison filters" [ref=e1240] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48583815106
+                    - generic [ref=e331]: "completed successfully:"
+                    - generic [ref=e341]:
+                      - strong [ref=e342]: security
+                      - generic [ref=e343]: "#103:"
+                      - generic [ref=e344]: Commit
+                      - link "12c33be" [ref=e345] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/12c33be9ac3375e28273b26288aabeeebf809c17
+                      - generic [ref=e346]: pushed
+                      - generic [ref=e347]: by
+                      - link "VanNguyen100103" [ref=e348] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e349]:
+                      - link "main" [ref=e351] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e352]:
+                        - generic "Dec 10, 2026, 10:42 PM GMT+7" [ref=e1242]: 12 minutes ago
+                        - generic [ref=e357]: 51s
+                    - button "More actions for workflow run 103" [ref=e362] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 145 of CI. fix(pricing): correct toolbar and comparison filters" [ref=e365]':
+                    - heading [level=4] [ref=e1243]:
+                      - 'link "fix(pricing): correct toolbar and comparison filters" [ref=e1244] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48583814974
+                    - generic [ref=e370]: "completed successfully:"
+                    - generic [ref=e380]:
+                      - strong [ref=e381]: CI
+                      - generic [ref=e382]: "#145:"
+                      - generic [ref=e383]: Commit
+                      - link "12c33be" [ref=e384] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/12c33be9ac3375e28273b26288aabeeebf809c17
+                      - generic [ref=e385]: pushed
+                      - generic [ref=e386]: by
+                      - link "VanNguyen100103" [ref=e387] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e388]:
+                      - link "main" [ref=e390] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e391]:
+                        - generic "Dec 10, 2026, 10:42 PM GMT+7" [ref=e1246]: 12 minutes ago
+                        - generic [ref=e396]: 55s
+                    - button "More actions for workflow run 145" [ref=e401] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 34 of deploy-web. fix(pricing): correct toolbar and comparison filters" [ref=e404]':
+                    - heading [level=4] [ref=e1247]:
+                      - 'link "fix(pricing): correct toolbar and comparison filters" [ref=e1248] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48583814786
+                    - generic [ref=e409]: "completed successfully:"
+                    - generic [ref=e419]:
+                      - strong [ref=e420]: deploy-web
+                      - generic [ref=e421]: "#34:"
+                      - generic [ref=e422]: Commit
+                      - link "12c33be" [ref=e423] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/12c33be9ac3375e28273b26288aabeeebf809c17
+                      - generic [ref=e424]: pushed
+                      - generic [ref=e425]: by
+                      - link "VanNguyen100103" [ref=e426] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e427]:
+                      - link "main" [ref=e429] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e430]:
+                        - generic "Dec 10, 2026, 10:42 PM GMT+7" [ref=e1250]: 12 minutes ago
+                        - generic [ref=e435]: 45s
+                    - button "More actions for workflow run 34" [ref=e440] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 102 of security. Bump Microsoft.Extensions.Configuration.Abstractions and 2 others" [ref=e443]':
+                    - heading [level=4] [ref=e1251]:
+                      - link "Bump Microsoft.Extensions.Configuration.Abstractions and 2 others" [ref=e1252] [cursor=pointer]:
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48582398724
+                    - generic [ref=e448]: "completed successfully:"
+                    - generic [ref=e458]:
+                      - strong [ref=e459]: security
+                      - generic [ref=e460]: "#102:"
+                      - generic [ref=e461]: Pull request
+                      - link "#21" [ref=e462] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/pull/21
+                      - generic [ref=e463]: opened
+                      - generic [ref=e464]: by
+                      - link "dependabot[bot]" [ref=e465] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e466]: Bot
+                    - generic [ref=e467]:
+                      - link "dependabot/nuget/backend/src/Tryum.Application/multi-6ee2afedea" [ref=e469] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/dependabot/nuget/backend/src/Tryum.Application/multi-6ee2afedea
+                      - generic [ref=e470]:
+                        - generic "Dec 10, 2026, 10:36 PM GMT+7" [ref=e1254]: 19 minutes ago
+                        - generic [ref=e475]: 42s
+                    - button "More actions for workflow run 102" [ref=e480] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 144 of CI. Bump Microsoft.Extensions.Configuration.Abstractions and 2 others" [ref=e483]':
+                    - heading [level=4] [ref=e1255]:
+                      - link "Bump Microsoft.Extensions.Configuration.Abstractions and 2 others" [ref=e1256] [cursor=pointer]:
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48582398645
+                    - generic [ref=e488]: "completed successfully:"
+                    - generic [ref=e498]:
+                      - strong [ref=e499]: CI
+                      - generic [ref=e500]: "#144:"
+                      - generic [ref=e501]: Pull request
+                      - link "#21" [ref=e502] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/pull/21
+                      - generic [ref=e503]: opened
+                      - generic [ref=e504]: by
+                      - link "dependabot[bot]" [ref=e505] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e506]: Bot
+                    - generic [ref=e507]:
+                      - link "dependabot/nuget/backend/src/Tryum.Application/multi-6ee2afedea" [ref=e509] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/dependabot/nuget/backend/src/Tryum.Application/multi-6ee2afedea
+                      - generic [ref=e510]:
+                        - generic "Dec 10, 2026, 10:36 PM GMT+7" [ref=e1258]: 19 minutes ago
+                        - generic [ref=e515]: 1m 16s
+                    - button "More actions for workflow run 144" [ref=e520] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 101 of security. Bump coverlet.collector from 6.0.4 to 10.1.1" [ref=e523]':
+                    - heading [level=4] [ref=e1259]:
+                      - link "Bump coverlet.collector from 6.0.4 to 10.1.1" [ref=e1260] [cursor=pointer]:
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48582154442
+                    - generic [ref=e528]: "completed successfully:"
+                    - generic [ref=e538]:
+                      - strong [ref=e539]: security
+                      - generic [ref=e540]: "#101:"
+                      - generic [ref=e541]: Pull request
+                      - link "#10" [ref=e542] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/pull/10
+                      - generic [ref=e543]: synchronize
+                      - generic [ref=e544]: by
+                      - link "dependabot[bot]" [ref=e545] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e546]: Bot
+                    - generic [ref=e547]:
+                      - link "dependabot/nuget/backend/tests/Tryum.UnitTests/coverlet.collector-10.1.1" [ref=e549] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/dependabot/nuget/backend/tests/Tryum.UnitTests/coverlet.collector-10.1.1
+                      - generic [ref=e550]:
+                        - generic "Dec 10, 2026, 10:35 PM GMT+7" [ref=e1262]: 20 minutes ago
+                        - generic [ref=e555]: 56s
+                    - button "More actions for workflow run 101" [ref=e560] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 143 of CI. Bump coverlet.collector from 6.0.4 to 10.1.1" [ref=e563]':
+                    - heading [level=4] [ref=e1263]:
+                      - link "Bump coverlet.collector from 6.0.4 to 10.1.1" [ref=e1264] [cursor=pointer]:
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48582154429
+                    - generic [ref=e568]: "completed successfully:"
+                    - generic [ref=e578]:
+                      - strong [ref=e579]: CI
+                      - generic [ref=e580]: "#143:"
+                      - generic [ref=e581]: Pull request
+                      - link "#10" [ref=e582] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/pull/10
+                      - generic [ref=e583]: synchronize
+                      - generic [ref=e584]: by
+                      - link "dependabot[bot]" [ref=e585] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e586]: Bot
+                    - generic [ref=e587]:
+                      - link "dependabot/nuget/backend/tests/Tryum.UnitTests/coverlet.collector-10.1.1" [ref=e589] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/dependabot/nuget/backend/tests/Tryum.UnitTests/coverlet.collector-10.1.1
+                      - generic [ref=e590]:
+                        - generic "Dec 10, 2026, 10:35 PM GMT+7" [ref=e1266]: 20 minutes ago
+                        - generic [ref=e595]: 1m 24s
+                    - button "More actions for workflow run 143" [ref=e600] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 24 of Dependabot Updates. nuget in /backend for Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Http - Update #1777126864" [ref=e603]':
+                    - heading [level=4] [ref=e1267]:
+                      - 'link "nuget in /backend for Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Http - Update #1777126864" [ref=e1268] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48581694251
+                    - generic [ref=e608]: "completed successfully:"
+                    - generic [ref=e618]:
+                      - strong [ref=e619]: Dependabot Updates
+                      - generic [ref=e620]: "#24:"
+                      - generic [ref=e621]: by
+                      - link "dependabot[bot]" [ref=e622] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e623]: Bot
+                    - generic [ref=e624]:
+                      - link "main" [ref=e626] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e627]:
+                        - generic "Dec 10, 2026, 10:32 PM GMT+7" [ref=e1270]: 22 minutes ago
+                        - generic [ref=e632]: 3m 17s
+                  - 'listitem "completed successfully: Run 23 of Dependabot Updates. nuget in /backend for coverlet.collector - Update #1777126639" [ref=e636]':
+                    - heading [level=4] [ref=e1272]:
+                      - 'link "nuget in /backend for coverlet.collector - Update #1777126639" [ref=e1273] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48581683976
+                    - generic [ref=e641]: "completed successfully:"
+                    - generic [ref=e651]:
+                      - strong [ref=e652]: Dependabot Updates
+                      - generic [ref=e653]: "#23:"
+                      - generic [ref=e654]: by
+                      - link "dependabot[bot]" [ref=e655] [cursor=pointer]:
+                        - /url: /apps/dependabot
+                      - generic [ref=e656]: Bot
+                    - generic [ref=e657]:
+                      - link "main" [ref=e659] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e660]:
+                        - generic "Dec 10, 2026, 10:32 PM GMT+7" [ref=e1275]: 22 minutes ago
+                        - generic [ref=e665]: 2m 11s
+                  - 'listitem "completed successfully: Run 142 of CI. fix(security): update vulnerable crypto dependency" [ref=e669]':
+                    - heading [level=4] [ref=e1277]:
+                      - 'link "fix(security): update vulnerable crypto dependency" [ref=e1278] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48581409297
+                    - generic [ref=e674]: "completed successfully:"
+                    - generic [ref=e684]:
+                      - strong [ref=e685]: CI
+                      - generic [ref=e686]: "#142:"
+                      - generic [ref=e687]: Commit
+                      - link "4988a2f" [ref=e688] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/4988a2f021424a870d647e7c62c252a9ba7d88ee
+                      - generic [ref=e689]: pushed
+                      - generic [ref=e690]: by
+                      - link "VanNguyen100103" [ref=e691] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e692]:
+                      - link "main" [ref=e694] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e695]:
+                        - generic "Dec 10, 2026, 10:31 PM GMT+7" [ref=e1280]: 24 minutes ago
+                        - generic [ref=e700]: 1m 32s
+                    - button "More actions for workflow run 142" [ref=e705] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 100 of security. fix(security): update vulnerable crypto dependency" [ref=e708]':
+                    - heading [level=4] [ref=e1281]:
+                      - 'link "fix(security): update vulnerable crypto dependency" [ref=e1282] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48581409224
+                    - generic [ref=e713]: "completed successfully:"
+                    - generic [ref=e723]:
+                      - strong [ref=e724]: security
+                      - generic [ref=e725]: "#100:"
+                      - generic [ref=e726]: Commit
+                      - link "4988a2f" [ref=e727] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/4988a2f021424a870d647e7c62c252a9ba7d88ee
+                      - generic [ref=e728]: pushed
+                      - generic [ref=e729]: by
+                      - link "VanNguyen100103" [ref=e730] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e731]:
+                      - link "main" [ref=e733] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e734]:
+                        - generic "Dec 10, 2026, 10:31 PM GMT+7" [ref=e1284]: 24 minutes ago
+                        - generic [ref=e739]: 43s
+                    - button "More actions for workflow run 100" [ref=e744] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 72 of build-api. fix(security): update vulnerable crypto dependency" [ref=e747]':
+                    - heading [level=4] [ref=e1285]:
+                      - 'link "fix(security): update vulnerable crypto dependency" [ref=e1286] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48581409222
+                    - generic [ref=e752]: "completed successfully:"
+                    - generic [ref=e762]:
+                      - strong [ref=e763]: build-api
+                      - generic [ref=e764]: "#72:"
+                      - generic [ref=e765]: Commit
+                      - link "4988a2f" [ref=e766] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/4988a2f021424a870d647e7c62c252a9ba7d88ee
+                      - generic [ref=e767]: pushed
+                      - generic [ref=e768]: by
+                      - link "VanNguyen100103" [ref=e769] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e770]:
+                      - link "main" [ref=e772] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e773]:
+                        - generic "Dec 10, 2026, 10:31 PM GMT+7" [ref=e1288]: 24 minutes ago
+                        - generic [ref=e778]: 9m 21s
+                    - button "More actions for workflow run 72" [ref=e783] [cursor=pointer]
+                  - 'listitem "failed: Run 99 of security. fix(pricing): match reference layout more closely" [ref=e786]':
+                    - heading [level=4] [ref=e1289]:
+                      - 'link "fix(pricing): match reference layout more closely" [ref=e1290] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48580208709
+                    - generic [ref=e791]: "failed:"
+                    - generic [ref=e801]:
+                      - strong [ref=e802]: security
+                      - generic [ref=e803]: "#99:"
+                      - generic [ref=e804]: Commit
+                      - link "d565159" [ref=e805] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/d565159788c29fe12efed8967ba31c193171dfa2
+                      - generic [ref=e806]: pushed
+                      - generic [ref=e807]: by
+                      - link "VanNguyen100103" [ref=e808] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e809]:
+                      - link "main" [ref=e811] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e812]:
+                        - generic "Dec 10, 2026, 10:25 PM GMT+7" [ref=e1292]: 29 minutes ago
+                        - generic [ref=e817]: 46s
+                    - button "More actions for workflow run 99" [ref=e822] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 141 of CI. fix(pricing): match reference layout more closely" [ref=e825]':
+                    - heading [level=4] [ref=e1293]:
+                      - 'link "fix(pricing): match reference layout more closely" [ref=e1294] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48580208698
+                    - generic [ref=e830]: "completed successfully:"
+                    - generic [ref=e840]:
+                      - strong [ref=e841]: CI
+                      - generic [ref=e842]: "#141:"
+                      - generic [ref=e843]: Commit
+                      - link "d565159" [ref=e844] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/d565159788c29fe12efed8967ba31c193171dfa2
+                      - generic [ref=e845]: pushed
+                      - generic [ref=e846]: by
+                      - link "VanNguyen100103" [ref=e847] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e848]:
+                      - link "main" [ref=e850] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e851]:
+                        - generic "Dec 10, 2026, 10:25 PM GMT+7" [ref=e1296]: 29 minutes ago
+                        - generic [ref=e856]: 1m 12s
+                    - button "More actions for workflow run 141" [ref=e861] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 33 of deploy-web. fix(pricing): match reference layout more closely" [ref=e864]':
+                    - heading [level=4] [ref=e1297]:
+                      - 'link "fix(pricing): match reference layout more closely" [ref=e1298] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48580208257
+                    - generic [ref=e869]: "completed successfully:"
+                    - generic [ref=e879]:
+                      - strong [ref=e880]: deploy-web
+                      - generic [ref=e881]: "#33:"
+                      - generic [ref=e882]: Commit
+                      - link "d565159" [ref=e883] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/d565159788c29fe12efed8967ba31c193171dfa2
+                      - generic [ref=e884]: pushed
+                      - generic [ref=e885]: by
+                      - link "VanNguyen100103" [ref=e886] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e887]:
+                      - link "main" [ref=e889] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e890]:
+                        - generic "Dec 10, 2026, 10:25 PM GMT+7" [ref=e1300]: 29 minutes ago
+                        - generic [ref=e895]: 49s
+                    - button "More actions for workflow run 33" [ref=e900] [cursor=pointer]
+                  - 'listitem "failed: Run 98 of security. fix(pricing): align layout with reference" [ref=e903]':
+                    - heading [level=4] [ref=e1301]:
+                      - 'link "fix(pricing): align layout with reference" [ref=e1302] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48579279677
+                    - generic [ref=e908]: "failed:"
+                    - generic [ref=e918]:
+                      - strong [ref=e919]: security
+                      - generic [ref=e920]: "#98:"
+                      - generic [ref=e921]: Commit
+                      - link "ef21431" [ref=e922] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/ef214314596eb19bd4f8f1699453236d37b58a8e
+                      - generic [ref=e923]: pushed
+                      - generic [ref=e924]: by
+                      - link "VanNguyen100103" [ref=e925] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e926]:
+                      - link "main" [ref=e928] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e929]:
+                        - generic "Dec 10, 2026, 10:21 PM GMT+7" [ref=e1304]: 34 minutes ago
+                        - generic [ref=e934]: 52s
+                    - button "More actions for workflow run 98" [ref=e939] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 32 of deploy-web. fix(pricing): align layout with reference" [ref=e942]':
+                    - heading [level=4] [ref=e1305]:
+                      - 'link "fix(pricing): align layout with reference" [ref=e1306] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48579279613
+                    - generic [ref=e947]: "completed successfully:"
+                    - generic [ref=e957]:
+                      - strong [ref=e958]: deploy-web
+                      - generic [ref=e959]: "#32:"
+                      - generic [ref=e960]: Commit
+                      - link "ef21431" [ref=e961] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/ef214314596eb19bd4f8f1699453236d37b58a8e
+                      - generic [ref=e962]: pushed
+                      - generic [ref=e963]: by
+                      - link "VanNguyen100103" [ref=e964] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e965]:
+                      - link "main" [ref=e967] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e968]:
+                        - generic "Dec 10, 2026, 10:21 PM GMT+7" [ref=e1308]: 34 minutes ago
+                        - generic [ref=e973]: 37s
+                    - button "More actions for workflow run 32" [ref=e978] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 140 of CI. fix(pricing): align layout with reference" [ref=e981]':
+                    - heading [level=4] [ref=e1309]:
+                      - 'link "fix(pricing): align layout with reference" [ref=e1310] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48579279522
+                    - generic [ref=e986]: "completed successfully:"
+                    - generic [ref=e996]:
+                      - strong [ref=e997]: CI
+                      - generic [ref=e998]: "#140:"
+                      - generic [ref=e999]: Commit
+                      - link "ef21431" [ref=e1000] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/ef214314596eb19bd4f8f1699453236d37b58a8e
+                      - generic [ref=e1001]: pushed
+                      - generic [ref=e1002]: by
+                      - link "VanNguyen100103" [ref=e1003] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e1004]:
+                      - link "main" [ref=e1006] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e1007]:
+                        - generic "Dec 10, 2026, 10:21 PM GMT+7" [ref=e1312]: 34 minutes ago
+                        - generic [ref=e1012]: 1m 26s
+                    - button "More actions for workflow run 140" [ref=e1017] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 139 of CI. fix(pricing): show common prices and product rows" [ref=e1020]':
+                    - heading [level=4] [ref=e1313]:
+                      - 'link "fix(pricing): show common prices and product rows" [ref=e1314] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48575869282
+                    - generic [ref=e1025]: "completed successfully:"
+                    - generic [ref=e1035]:
+                      - strong [ref=e1036]: CI
+                      - generic [ref=e1037]: "#139:"
+                      - generic [ref=e1038]: Commit
+                      - link "63bca7f" [ref=e1039] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/63bca7fde06ef5b566701f048c4aa0ad2b0afa49
+                      - generic [ref=e1040]: pushed
+                      - generic [ref=e1041]: by
+                      - link "VanNguyen100103" [ref=e1042] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e1043]:
+                      - link "main" [ref=e1045] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e1046]:
+                        - generic "Dec 10, 2026, 10:05 PM GMT+7" [ref=e1316]: 50 minutes ago
+                        - generic [ref=e1051]: 1m 3s
+                    - button "More actions for workflow run 139" [ref=e1056] [cursor=pointer]
+                  - 'listitem "failed: Run 97 of security. fix(pricing): show common prices and product rows" [ref=e1059]':
+                    - heading [level=4] [ref=e1317]:
+                      - 'link "fix(pricing): show common prices and product rows" [ref=e1318] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48575869251
+                    - generic [ref=e1064]: "failed:"
+                    - generic [ref=e1074]:
+                      - strong [ref=e1075]: security
+                      - generic [ref=e1076]: "#97:"
+                      - generic [ref=e1077]: Commit
+                      - link "63bca7f" [ref=e1078] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/63bca7fde06ef5b566701f048c4aa0ad2b0afa49
+                      - generic [ref=e1079]: pushed
+                      - generic [ref=e1080]: by
+                      - link "VanNguyen100103" [ref=e1081] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e1082]:
+                      - link "main" [ref=e1084] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e1085]:
+                        - generic "Dec 10, 2026, 10:05 PM GMT+7" [ref=e1320]: 50 minutes ago
+                        - generic [ref=e1090]: 54s
+                    - button "More actions for workflow run 97" [ref=e1095] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 71 of build-api. fix(pricing): show common prices and product rows" [ref=e1098]':
+                    - heading [level=4] [ref=e1321]:
+                      - 'link "fix(pricing): show common prices and product rows" [ref=e1322] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48575869078
+                    - generic [ref=e1103]: "completed successfully:"
+                    - generic [ref=e1113]:
+                      - strong [ref=e1114]: build-api
+                      - generic [ref=e1115]: "#71:"
+                      - generic [ref=e1116]: Commit
+                      - link "63bca7f" [ref=e1117] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/63bca7fde06ef5b566701f048c4aa0ad2b0afa49
+                      - generic [ref=e1118]: pushed
+                      - generic [ref=e1119]: by
+                      - link "VanNguyen100103" [ref=e1120] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e1121]:
+                      - link "main" [ref=e1123] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e1124]:
+                        - generic "Dec 10, 2026, 10:05 PM GMT+7" [ref=e1324]: 50 minutes ago
+                        - generic [ref=e1129]: 7m 8s
+                    - button "More actions for workflow run 71" [ref=e1134] [cursor=pointer]
+                  - 'listitem "completed successfully: Run 31 of deploy-web. fix(pricing): show common prices and product rows" [ref=e1137]':
+                    - heading [level=4] [ref=e1325]:
+                      - 'link "fix(pricing): show common prices and product rows" [ref=e1326] [cursor=pointer]':
+                        - /url: https://github.com/VanNguyen100103/tryum/actions/runs/48575869004
+                    - generic [ref=e1142]: "completed successfully:"
+                    - generic [ref=e1152]:
+                      - strong [ref=e1153]: deploy-web
+                      - generic [ref=e1154]: "#31:"
+                      - generic [ref=e1155]: Commit
+                      - link "63bca7f" [ref=e1156] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/commit/63bca7fde06ef5b566701f048c4aa0ad2b0afa49
+                      - generic [ref=e1157]: pushed
+                      - generic [ref=e1158]: by
+                      - link "VanNguyen100103" [ref=e1159] [cursor=pointer]:
+                        - /url: /VanNguyen100103
+                    - generic [ref=e1160]:
+                      - link "main" [ref=e1162] [cursor=pointer]:
+                        - /url: /VanNguyen100103/tryum/tree/refs/heads/main
+                      - generic [ref=e1163]:
+                        - generic "Dec 10, 2026, 10:05 PM GMT+7" [ref=e1328]: 50 minutes ago
+                        - generic [ref=e1168]: 47s
+                    - button "More actions for workflow run 31" [ref=e1173] [cursor=pointer]
+              - navigation "Pagination" [ref=e1177]:
+                - generic [ref=e1178]:
+                  - generic [aria-hidden] [ref=e1179]: Previous
+                  - link "Page 1" [ref=e1182] [cursor=pointer]:
+                    - /url: "?"
+                    - text: "1"
+                  - link "Page 2" [ref=e1183] [cursor=pointer]:
+                    - /url: "?page=2"
+                    - text: "2"
+                  - link "Page 3" [ref=e1184] [cursor=pointer]:
+                    - /url: "?page=3"
+                    - text: "3"
+                  - link "Page 4" [ref=e1185] [cursor=pointer]:
+                    - /url: "?page=4"
+                    - text: "4"
+                  - link "Page 5" [ref=e1186] [cursor=pointer]:
+                    - /url: "?page=5"
+                    - text: "5"
+                  - link "Page 6" [ref=e1187] [cursor=pointer]:
+                    - /url: "?page=6"
+                    - text: "6"
+                  - link "Page 7..." [ref=e1188] [cursor=pointer]:
+                    - /url: "?page=7"
+                    - text: "7"
+                  - text: …
+                  - link "Page 20" [ref=e1189] [cursor=pointer]:
+                    - /url: "?page=20"
+                    - text: "20"
+                  - link "Next Page" [ref=e1190] [cursor=pointer]:
+                    - /url: "?page=2"
+                    - text: Next
+  - contentinfo [ref=e1193]:
+    - heading "Footer" [level=2] [ref=e1194]
+    - generic [ref=e1195]:
+      - generic [ref=e1196]:
+        - link "GitHub Homepage" [ref=e1197] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=e1200]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=e1201]:
+        - heading "Footer navigation" [level=3] [ref=e1202]
+        - list "Footer navigation" [ref=e1203]:
+          - listitem [ref=e1204]:
+            - link "Terms" [ref=e1205] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=e1206]:
+            - link "Privacy" [ref=e1207] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=e1208]:
+            - link "Security" [ref=e1209] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=e1210]:
+            - link "Status" [ref=e1211] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=e1212]:
+            - link "Community" [ref=e1213] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=e1214]:
+            - link "Docs" [ref=e1215] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=e1216]:
+            - link "Contact" [ref=e1217] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=e1218]:
+            - button "Manage cookies" [ref=e1220] [cursor=pointer]
+          - listitem [ref=e1221]:
+            - button "Do not share my personal information" [ref=e1223] [cursor=pointer]

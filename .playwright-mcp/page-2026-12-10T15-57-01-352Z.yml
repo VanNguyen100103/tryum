@@ -1,0 +1,209 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "Tryum – Tổng quan" [ref=e7] [cursor=pointer]:
+        - /url: /app/dashboard
+        - generic [ref=e9]: Tryum
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: 
+          - text: Bánh xèo A Văn
+        - button "Thông báo" [ref=e14] [cursor=pointer]:
+          - generic [ref=e15]: 
+        - button "Cài đặt" [ref=e16] [cursor=pointer]:
+          - generic [ref=e17]: 
+        - button "Tài khoản người dùng" [ref=e19] [cursor=pointer]:
+          - generic [ref=e20]: NV
+          - generic [ref=e21]:
+            - strong [ref=e22]: Nguyễn Anh Văn
+            - generic [ref=e23]: Chủ cửa hàng
+          - generic [ref=e24]: 
+    - navigation "Điều hướng chính" [ref=e25]:
+      - generic [ref=e26]:
+        - link "Tổng quan" [ref=e27] [cursor=pointer]:
+          - /url: /app/dashboard
+          - text: 
+        - button "Hàng hóa " [ref=e30] [cursor=pointer]:
+          - text: 
+          - generic [ref=e31]: Hàng hóa
+          - generic [ref=e32]: 
+        - link "Mua hàng" [ref=e33] [cursor=pointer]:
+          - /url: /app/purchases
+          - text: 
+        - link "Bán hàng" [ref=e35] [cursor=pointer]:
+          - /url: /app/pos
+          - text: 
+        - link "Khách hàng" [ref=e37] [cursor=pointer]:
+          - /url: /app/customers
+          - text: 
+        - link "Nhân viên" [ref=e39] [cursor=pointer]:
+          - /url: /app/employees
+          - text: 
+        - link "Sổ quỹ" [ref=e41] [cursor=pointer]:
+          - /url: /app/cashbook
+          - text: 
+        - link "Báo cáo" [ref=e43] [cursor=pointer]:
+          - /url: /app/reports
+          - text: 
+        - link "Bán online" [ref=e45] [cursor=pointer]:
+          - /url: /app/online
+          - text: 
+        - link "Thuế & Kế toán" [ref=e47] [cursor=pointer]:
+          - /url: /app/accounting
+          - text: 
+      - link " Bán hàng" [ref=e49] [cursor=pointer]:
+        - /url: /app/pos
+        - generic [ref=e50]: 
+        - generic [ref=e51]: Bán hàng
+  - main [ref=e52]:
+    - main [ref=e54]:
+      - generic [ref=e55]:
+        - heading "Bảng giá chung" [level=1] [ref=e56]
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - generic [ref=e59]: 
+            - textbox "" [ref=e60]:
+              - /placeholder: Theo mã, tên hàng
+          - generic:
+            - button " Bảng giá" [ref=e61] [cursor=pointer]:
+              - generic [ref=e62]: 
+              - text: Bảng giá
+            - text: 
+            - generic [ref=e63]:
+              - generic [ref=e64]: 
+              - text: Import
+              - button " Import" [disabled] [ref=e65] [cursor=pointer]
+            - button " Xuất file" [disabled] [ref=e66] [cursor=pointer]:
+              - generic [ref=e67]: 
+              - text: Xuất file
+      - generic [ref=e68]:
+        - complementary [ref=e69]:
+          - generic [ref=e70]:
+            - strong [ref=e71]: Bảng giá
+            - button "Tạo mới" [ref=e72] [cursor=pointer]
+          - button "Chọn bảng giá" [ref=e73] [cursor=pointer]:
+            - generic [ref=e74]:
+              - text: Bảng giá chung
+              - button "Bỏ chọn Bảng giá chung" [ref=e75]: ×
+            - generic [ref=e76]: ⌄
+          - generic [ref=e77]:
+            - generic [ref=e78]:
+              - strong [ref=e79]: Nhóm hàng
+              - textbox "Nhóm hàng" [ref=e80]:
+                - /placeholder: Chọn nhóm hàng
+            - generic [ref=e81]:
+              - strong [ref=e82]: Tồn kho
+              - combobox "Tồn kho" [ref=e83]:
+                - option "Tất cả" [selected]
+                - option "Còn hàng"
+                - option "Hết hàng"
+            - generic [ref=e84]:
+              - strong [ref=e85]: Giá bán
+              - combobox "Giá bán" [ref=e86]:
+                - option "Chọn điều kiện" [selected]
+                - option "Nhỏ hơn"
+                - option "Nhỏ hơn hoặc bằng"
+                - option "Bằng"
+                - option "Lớn hơn"
+            - combobox "Chọn giá so sánh" [ref=e88]:
+              - option "Chọn giá so sánh" [selected]
+              - option "Giá vốn"
+              - option "Bảng giá chung"
+        - generic [ref=e89]:
+          - table [ref=e91]:
+            - rowgroup [ref=e92]:
+              - row [ref=e93]:
+                - columnheader "Mã hàng" [ref=e94]
+                - columnheader "Tên hàng" [ref=e95]
+                - columnheader "Giá vốn" [ref=e96]
+                - columnheader "Bảng giá chung" [ref=e97]
+              - row [ref=e98]:
+                - cell [ref=e99]:
+                  - textbox "Tìm mã hàng" [ref=e100]
+                - cell [ref=e101]:
+                  - textbox "Tìm tên hàng" [ref=e102]
+                - cell [ref=e103]
+            - rowgroup [ref=e104]:
+              - row [ref=e105]:
+                - cell "SP000091" [ref=e106]
+                - cell "'Hộp Thuỷ Tinh Hình Chữ Nhật 2 Ngăn 1040ml" [ref=e107]
+                - cell "58,000" [ref=e108]
+                - cell "145,000" [ref=e109]
+              - row [ref=e110]:
+                - cell "8936172880602" [ref=e111]
+                - cell "Ấm đun siêu tốc Perfect PF - B2 2L" [ref=e112]
+                - cell "30,000" [ref=e113]
+                - cell "110,000" [ref=e114]
+              - row [ref=e115]:
+                - cell "50219124" [ref=e116]
+                - cell "Anh năm xanh" [ref=e117]
+                - cell "48,000" [ref=e118]
+                - cell "60,000" [ref=e119]
+              - row [ref=e120]:
+                - cell "SP002050" [ref=e121]
+                - cell "Áo gối 50 x 70cm" [ref=e122]
+                - cell "110,000" [ref=e123]
+                - cell "180,000" [ref=e124]
+              - row [ref=e125]:
+                - cell "SP000446" [ref=e126]
+                - cell "Áo Mưa Cao Cấp (1m7-1m75)" [ref=e127]
+                - cell "81,000" [ref=e128]
+                - cell "129,000" [ref=e129]
+              - row [ref=e130]:
+                - cell "SP000445" [ref=e131]
+                - cell "Áo Mưa Tiện Lợi" [ref=e132]
+                - cell "7,882" [ref=e133]
+                - cell "16,000" [ref=e134]
+              - row [ref=e135]:
+                - cell "SP003721" [ref=e136]
+                - cell "Áo mưa tiện lợi Hoàng Gia" [ref=e137]
+                - cell "4,200" [ref=e138]
+                - cell "10,000" [ref=e139]
+              - row [ref=e140]:
+                - cell "8910022" [ref=e141]
+                - cell "Ba chỉ bò cuộn 500g" [ref=e142]
+                - cell "104,762" [ref=e143]
+                - cell "185,000" [ref=e144]
+              - row [ref=e145]:
+                - cell "8910938" [ref=e146]
+                - cell "Ba chỉ bò Úc Pacow 250g" [ref=e147]
+                - cell "92,500" [ref=e148]
+                - cell "129,800" [ref=e149]
+              - row [ref=e150]:
+                - cell "8910001" [ref=e151]
+                - cell "Ba chỉ heo thảo mộc" [ref=e152]
+                - cell "120,000" [ref=e153]
+                - cell "328,000" [ref=e154]
+              - row [ref=e155]:
+                - cell "8910002" [ref=e156]
+                - cell "Ba chỉ heo thảo mộc rút sườn" [ref=e157]
+                - cell "230,000" [ref=e158]
+                - cell "385,000" [ref=e159]
+              - row [ref=e160]:
+                - cell "8910451" [ref=e161]
+                - cell "Ba chỉ heo trải 500g" [ref=e162]
+                - cell "71,429" [ref=e163]
+                - cell "113,000" [ref=e164]
+              - row [ref=e165]:
+                - cell "8910421" [ref=e166]
+                - cell "Ba chỉ heo ướp sẵn" [ref=e167]
+                - cell "122,200" [ref=e168]
+                - cell "165,000" [ref=e169]
+              - row [ref=e170]:
+                - cell "8938524577321" [ref=e171]
+                - cell "Ba rọi đồng quê xông khói Shinshu gói 200g" [ref=e172]
+                - cell "55,556" [ref=e173]
+                - cell "87,000" [ref=e174]
+              - row [ref=e175]:
+                - cell "8910911" [ref=e176]
+                - cell "Ba rọi heo chuẩn ngon Meat Deli" [ref=e177]
+                - cell "171,343" [ref=e178]
+                - cell "275,000" [ref=e179]
+          - generic [ref=e180]:
+            - generic [ref=e181]: 15 / 9161 mặt hàng
+            - navigation "Phân trang" [ref=e182]:
+              - button "Trước" [disabled] [ref=e183]
+              - generic [ref=e184]: "1"
+              - button "Sau" [ref=e185] [cursor=pointer]
+  - button "Mở trợ lý" [ref=e186] [cursor=pointer]:
+    - generic [ref=e187]: 

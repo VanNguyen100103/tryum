@@ -12,4 +12,7 @@ public static class AuthorizationPolicies
 
     /// <summary>Chủ cửa hàng hoặc quản lý: cấu hình dữ liệu, quản lý nhân viên, báo cáo.</summary>
     public const string OwnerOrManager = "OwnerOrManager";
+
+    /// <summary>Chỉ chủ cửa hàng: quản lý nhân viên (mời, phân quyền, khóa tài khoản).</summary>
+    public const string Owner = "Owner";
 }

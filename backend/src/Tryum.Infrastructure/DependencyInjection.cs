@@ -119,13 +119,13 @@ public static class DependencyInjection
                          && !string.IsNullOrWhiteSpace(o.SmsGate.Username)
                          && !string.IsNullOrWhiteSpace(o.SmsGate.Password)),
                 "Sms:Provider=SmsGate yêu cầu Sms:SmsGate:SendUrl + Username + Password. " +
-                "Xem SMS_SETUP.md và deploy/.env.example.")
+                "Xem docs/setup/SMS_SETUP.md và deploy/.env.example.")
             .Validate(
                 o => !string.Equals(o.Provider, "Textbee", StringComparison.OrdinalIgnoreCase)
                      || (!string.IsNullOrWhiteSpace(o.Textbee.ApiKey)
                          && !string.IsNullOrWhiteSpace(o.Textbee.SendUrl)),
                 "Sms:Provider=Textbee yêu cầu Sms:Textbee:ApiKey + SendUrl. " +
-                "Xem SMS_SETUP.md và deploy/.env.example.")
+                "Xem docs/setup/SMS_SETUP.md và deploy/.env.example.")
             .ValidateOnStart();
 
         var smsProvider = configuration[$"{SmsOptions.SectionName}:Provider"] ?? "Log";

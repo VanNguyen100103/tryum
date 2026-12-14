@@ -14,7 +14,11 @@ public static class AuthorizationSetup
 
             .AddPolicy(AuthorizationPolicies.OwnerOrManager, policy =>
                 policy.RequireAuthenticatedUser()
-                    .RequireRole(RoleCode.Owner.ToString(), RoleCode.Manager.ToString()));
+                    .RequireRole(RoleCode.Owner.ToString(), RoleCode.Manager.ToString()))
+
+            .AddPolicy(AuthorizationPolicies.Owner, policy =>
+                policy.RequireAuthenticatedUser()
+                    .RequireRole(RoleCode.Owner.ToString()));
 
         return services;
     }

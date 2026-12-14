@@ -21,8 +21,12 @@ public sealed class R2ProductImageSyncService(
     private const int MaxParallelDownloads = 12;
     private const long MaxImageBytes = 8 * 1024 * 1024;
     private static readonly TimeSpan LeaderTtl = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan LeaderRenewInterval = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan FollowerPollInterval = TimeSpan.FromMinutes(3);
     private const string LeaderKey = "r2sync:leader";
     private readonly string _owner = $"{Environment.MachineName}:{Environment.ProcessId}";
+    private DateTimeOffset _leaderValidatedAt = DateTimeOffset.MinValue;
+    private bool _isLeader;
     private static readonly HashSet<string> AllowedImageHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         "cdn2-retail-images.kiotviet.vn",
@@ -44,10 +48,15 @@ public sealed class R2ProductImageSyncService(
             try
             {
                 // Chỉ 1 instance được sync để tránh upload trùng lên R2.
-                if (!await IsLeaderAsync(stoppingToken))
+                if (!_isLeader || DateTimeOffset.UtcNow - _leaderValidatedAt >= LeaderRenewInterval)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(60), stoppingToken);
-                    continue;
+                    _isLeader = await IsLeaderAsync(stoppingToken);
+                    _leaderValidatedAt = DateTimeOffset.UtcNow;
+                    if (!_isLeader)
+                    {
+                        await Task.Delay(FollowerPollInterval, stoppingToken);
+                        continue;
+                    }
                 }
 
                 var batch = await LoadPendingAsync(stoppingToken);

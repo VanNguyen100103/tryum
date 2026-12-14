@@ -17,11 +17,15 @@ public sealed class OutboxPublisher(
     IOptions<RabbitMqOptions> rabbitOptions,
     ILogger<OutboxPublisher> logger) : BackgroundService
 {
-    private static readonly TimeSpan LeaderTtl = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan LeaderTtl = TimeSpan.FromMinutes(3);
+    private static readonly TimeSpan LeaderRenewInterval = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan FollowerPollInterval = TimeSpan.FromMinutes(1);
     private const string LeaderKey = "outbox:leader";
     private const int BatchSize = 50;
     private const int MaxRetry = 8;
     private readonly string _owner = $"{Environment.MachineName}:{Environment.ProcessId}";
+    private DateTimeOffset _leaderValidatedAt = DateTimeOffset.MinValue;
+    private bool _isLeader;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -35,10 +39,15 @@ public sealed class OutboxPublisher(
         {
             try
             {
-                if (!await IsLeaderAsync(stoppingToken))
+                if (!_isLeader || DateTimeOffset.UtcNow - _leaderValidatedAt >= LeaderRenewInterval)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
-                    continue;
+                    _isLeader = await IsLeaderAsync(stoppingToken);
+                    _leaderValidatedAt = DateTimeOffset.UtcNow;
+                    if (!_isLeader)
+                    {
+                        await Task.Delay(FollowerPollInterval, stoppingToken);
+                        continue;
+                    }
                 }
 
                 var hadMessages = await ProcessBatchAsync(stoppingToken);

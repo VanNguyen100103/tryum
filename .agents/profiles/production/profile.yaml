@@ -1,0 +1,7 @@
+name: production
+scope: observation-only
+allowed: [read-health, read-logs, read-metrics]
+database:
+  writes: forbidden
+  migrations: operator-controlled
+deploy: operator-controlled

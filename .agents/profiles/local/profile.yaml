@@ -1,0 +1,7 @@
+name: local
+scope: workspace-and-local-services
+allowed: [read, edit, build, test]
+database:
+  source: docker-compose.dev.yml
+  reset: only-if-local-and-recreatable
+secrets: use-user-local-environment

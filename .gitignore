@@ -23,6 +23,9 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+env/
+*.local.yaml
+*.local.json
 *.pem
 appsettings.*.local.json
 
@@ -33,3 +36,6 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+# Generated Strix review reports
+/.strix-report*/

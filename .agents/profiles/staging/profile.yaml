@@ -1,0 +1,7 @@
+name: staging
+scope: validation-and-observation
+allowed: [read-health, read-logs, run-approved-smoke-tests]
+database:
+  backup_before_migration: true
+  destructive_changes: forbidden
+deploy: operator-controlled
