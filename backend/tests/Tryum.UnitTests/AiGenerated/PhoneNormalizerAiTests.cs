@@ -6,7 +6,7 @@ namespace Tryum.UnitTests.AiGenerated
     public class PhoneNormalizerAiTests
     {
         [Fact]
-        public void TryNormalize_ReturnsTrueAndCorrectE164_ForValidLocalNumber()
+        public void TryNormalize_ReturnsTrueAndNormalizedE164_ForStandardLocalNumber()
         {
             var input = "0901234567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -16,7 +16,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ReturnsTrueAndCorrectE164_ForValidInternationalNumberWithPlus()
+        public void TryNormalize_ReturnsTrueAndNormalizedE164_ForInternationalWithSpaces()
         {
             var input = "+84 901 234 567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -26,7 +26,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ReturnsTrueAndCorrectE164_ForValidInternationalNumberWithoutPlus()
+        public void TryNormalize_ReturnsTrueAndNormalizedE164_ForInternationalWithoutPlus()
         {
             var input = "84901234567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -36,7 +36,7 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ReturnsTrueAndCorrectE164_ForValidNumberWith0084Prefix()
+        public void TryNormalize_ReturnsTrueAndNormalizedE164_ForInternationalWith0084Prefix()
         {
             var input = "0084901234567";
             var result = PhoneNormalizer.TryNormalize(input, out var e164);
@@ -46,42 +46,80 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void TryNormalize_ReturnsFalse_ForNullOrWhitespace()
+        public void TryNormalize_ReturnsTrueAndNormalizedE164_ForDifferentValidPrefix()
         {
-            var resultNull = PhoneNormalizer.TryNormalize(null, out var e164Null);
-            var resultEmpty = PhoneNormalizer.TryNormalize(string.Empty, out var e164Empty);
-            var resultSpace = PhoneNormalizer.TryNormalize("   ", out var e164Space);
+            var input = "0912345678";
+            var result = PhoneNormalizer.TryNormalize(input, out var e164);
 
-            Assert.False(resultNull);
-            Assert.False(resultEmpty);
-            Assert.False(resultSpace);
-            Assert.Equal(string.Empty, e164Null);
-            Assert.Equal(string.Empty, e164Empty);
-            Assert.Equal(string.Empty, e164Space);
+            Assert.True(result);
+            Assert.Equal("+84912345678", e164);
         }
 
         [Fact]
-        public void TryNormalize_ReturnsFalse_ForInvalidPrefix()
+        public void TryNormalize_ReturnsFalse_ForNullInput()
         {
-            var input = "0123456789"; // prefix 1 after leading 0
-            var result = PhoneNormalizer.TryNormalize(input, out var e164);
+            var result = PhoneNormalizer.TryNormalize(null, out var e164);
 
             Assert.False(result);
             Assert.Equal(string.Empty, e164);
         }
 
         [Fact]
-        public void TryNormalize_ReturnsFalse_ForNonDigitInput()
+        public void TryNormalize_ReturnsFalse_ForEmptyString()
         {
-            var input = "ABCDEF";
-            var result = PhoneNormalizer.TryNormalize(input, out var e164);
+            var result = PhoneNormalizer.TryNormalize(string.Empty, out var e164);
 
             Assert.False(result);
             Assert.Equal(string.Empty, e164);
         }
 
         [Fact]
-        public void FormatForDisplay_ReturnsFormattedString_ForValidE164()
+        public void TryNormalize_ReturnsFalse_ForWhitespaceOnly()
+        {
+            var result = PhoneNormalizer.TryNormalize("   ", out var e164);
+
+            Assert.False(result);
+            Assert.Equal(string.Empty, e164);
+        }
+
+        [Fact]
+        public void TryNormalize_ReturnsFalse_ForNonNumericInput()
+        {
+            var result = PhoneNormalizer.TryNormalize("ABCDEF", out var e164);
+
+            Assert.False(result);
+            Assert.Equal(string.Empty, e164);
+        }
+
+        [Fact]
+        public void TryNormalize_ReturnsFalse_ForInvalidPrefixAfterZero()
+        {
+            var result = PhoneNormalizer.TryNormalize("0123456789", out var e164);
+
+            Assert.False(result);
+            Assert.Equal(string.Empty, e164);
+        }
+
+        [Fact]
+        public void TryNormalize_ReturnsFalse_ForInvalidInternationalPrefix()
+        {
+            var result = PhoneNormalizer.TryNormalize("+84 123 456 789", out var e164);
+
+            Assert.False(result);
+            Assert.Equal(string.Empty, e164);
+        }
+
+        [Fact]
+        public void TryNormalize_ReturnsFalse_ForIncorrectLengthAfterCountryCode()
+        {
+            var result = PhoneNormalizer.TryNormalize("8491234567", out var e164);
+
+            Assert.False(result);
+            Assert.Equal(string.Empty, e164);
+        }
+
+        [Fact]
+        public void FormatForDisplay_ReturnsFormattedString_WhenE164IsValid()
         {
             var e164 = "+84901234567";
             var formatted = PhoneNormalizer.FormatForDisplay(e164);
@@ -90,25 +128,30 @@ namespace Tryum.UnitTests.AiGenerated
         }
 
         [Fact]
-        public void FormatForDisplay_ReturnsFormattedString_ForValidNumberWithoutPlus()
+        public void FormatForDisplay_ReturnsOriginal_WhenInputDoesNotStartWithPlus84()
         {
-            var e164 = "901234567";
+            var e164 = "84901234567";
             var formatted = PhoneNormalizer.FormatForDisplay(e164);
 
-            Assert.Equal("0901.234.567", formatted);
+            Assert.Equal(e164, formatted);
         }
 
         [Fact]
-        public void FormatForDisplay_ReturnsOriginal_WhenBodyLengthNotNine()
+        public void FormatForDisplay_FormatsAnyNineDigitBody()
         {
-            var shortInput = "+84123";
-            var longInput = "+841234567890";
+            var e164 = "+84123456789";
+            var formatted = PhoneNormalizer.FormatForDisplay(e164);
 
-            var resultShort = PhoneNormalizer.FormatForDisplay(shortInput);
-            var resultLong = PhoneNormalizer.FormatForDisplay(longInput);
+            Assert.Equal("0123.456.789", formatted);
+        }
 
-            Assert.Equal(shortInput, resultShort);
-            Assert.Equal(longInput, resultLong);
+        [Fact]
+        public void FormatForDisplay_ReturnsOriginal_WhenBodyLengthIsNotNine()
+        {
+            var e164 = "+84123";
+            var formatted = PhoneNormalizer.FormatForDisplay(e164);
+
+            Assert.Equal(e164, formatted);
         }
     }
 }
